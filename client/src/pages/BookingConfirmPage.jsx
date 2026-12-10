@@ -1,6 +1,10 @@
 import React, { useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import QRCode from 'qrcode';
+import { formatDate, formatINR } from '../utils/dates';
+import { WHATSAPP_NUMBER } from '../data/rooms';
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export default function BookingConfirmPage() {
   const loc = useLocation();
@@ -12,9 +16,11 @@ export default function BookingConfirmPage() {
     checkIn: new Date().toISOString().split('T')[0],
     checkOut: new Date(Date.now()+86400000).toISOString().split('T')[0],
     guests: 1,
-    price: '₹900',
+    totalAmount: 900,
     phone: '',
   };
+  const whatsappURL = loc.state?.whatsappURL || `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello, I made a booking request: ' + booking.bookingId)}`;
+  const amount = booking.totalAmount ?? 0;
 
   const printRef = useRef();
 
@@ -55,16 +61,16 @@ export default function BookingConfirmPage() {
           <div class="body">
             <div class="booking-id">
               <p>Booking Reference</p>
-              <h2>${booking.bookingId}</h2>
+              <h2>${esc(booking.bookingId)}</h2>
               <p>Please show this ID at check-in</p>
             </div>
-            <div class="row"><span class="label">Guest Name</span><span class="value">${booking.guestName}</span></div>
-            <div class="row"><span class="label">Room Type</span><span class="value">${booking.roomName}</span></div>
-            <div class="row"><span class="label">Check-In</span><span class="value">${booking.checkIn}</span></div>
-            <div class="row"><span class="label">Check-Out</span><span class="value">${booking.checkOut}</span></div>
-            <div class="row"><span class="label">Guests</span><span class="value">${booking.guests}</span></div>
-            <div class="row"><span class="label">Amount</span><span class="value" style="color:#8B6914;font-size:16px">${booking.price}</span></div>
-            <div class="row"><span class="label">Status</span><span class="value" style="color:#2E7D32">✓ Confirmed</span></div>
+            <div class="row"><span class="label">Guest Name</span><span class="value">${esc(booking.guestName)}</span></div>
+            <div class="row"><span class="label">Room Type</span><span class="value">${esc(booking.roomName)}${booking.plan ? ' · ' + esc(booking.plan) : ''}</span></div>
+            <div class="row"><span class="label">Check-In</span><span class="value">${esc(formatDate(booking.checkIn))}</span></div>
+            <div class="row"><span class="label">Check-Out</span><span class="value">${esc(formatDate(booking.checkOut))}</span></div>
+            <div class="row"><span class="label">Guests</span><span class="value">${esc(booking.guests)}</span></div>
+            <div class="row"><span class="label">Amount</span><span class="value" style="color:#8B6914;font-size:16px">${formatINR(amount)}</span></div>
+            <div class="row"><span class="label">Status</span><span class="value" style="color:#B7791F">Pending confirmation</span></div>
             <div class="qr-section">
               <img src="${qrDataUrl}" alt="QR Code" />
               <p>Scan at check-in counter</p>
@@ -83,8 +89,8 @@ export default function BookingConfirmPage() {
       <div style={{ maxWidth:600, margin:'0 auto' }}>
         <div style={{ textAlign:'center', marginBottom:40 }}>
           <div style={{ width:80, height:80, borderRadius:'50%', background:'linear-gradient(135deg,#C9A84C,#9B7D35)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 20px', fontSize:36 }}>✓</div>
-          <h1 style={{ fontFamily:'Playfair Display,serif', fontSize:'2rem', color:'#FFF', marginBottom:8 }}>Booking Confirmed!</h1>
-          <p style={{ color:'#888', fontSize:15 }}>Your stay has been reserved. WhatsApp confirmation sent to owner.</p>
+          <h1 style={{ fontFamily:'Playfair Display,serif', fontSize:'2rem', color:'#FFF', marginBottom:8 }}>Request received</h1>
+          <p style={{ color:'#888', fontSize:15 }}>Your booking request is in. The hostel will confirm it on WhatsApp or phone. Send the details below on WhatsApp to get a faster reply.</p>
         </div>
 
         <div style={{ background:'#1A1A1A', border:'1px solid rgba(201,168,76,0.3)', borderRadius:12, overflow:'hidden', marginBottom:24 }}>
@@ -104,10 +110,10 @@ export default function BookingConfirmPage() {
               <div style={{ fontFamily:'Playfair Display,serif', fontSize:28, fontWeight:800, color:'#C9A84C', letterSpacing:3 }}>{booking.bookingId}</div>
               <div style={{ fontSize:11, color:'#666', marginTop:4 }}>Show this ID at check-in</div>
             </div>
-            {[['Guest Name',booking.guestName],['Room Type',booking.roomName],['Check-In',booking.checkIn],['Check-Out',booking.checkOut],['No. of Guests',booking.guests],['Amount',booking.price],['Status','✓ Confirmed']].map(([l,v]) => (
+            {[['Guest Name',booking.guestName],['Room Type',booking.roomName + (booking.plan ? ' · ' + booking.plan : '')],['Check-In',formatDate(booking.checkIn)],['Check-Out',formatDate(booking.checkOut)],['No. of Guests',booking.guests],['Amount',formatINR(amount)],['Status','Pending confirmation']].map(([l,v]) => (
               <div key={l} style={{ display:'flex', justifyContent:'space-between', padding:'10px 0', borderBottom:'1px solid rgba(255,255,255,0.05)' }}>
                 <span style={{ fontSize:13, color:'#888' }}>{l}</span>
-                <span style={{ fontSize:13, fontWeight:600, color:l==='Status'?'#4CAF50':l==='Amount'?'#C9A84C':'#FFF' }}>{v}</span>
+                <span style={{ fontSize:13, fontWeight:600, color:l==='Status'?'#F5B83D':l==='Amount'?'#C9A84C':'#FFF' }}>{v}</span>
               </div>
             ))}
           </div>
@@ -117,9 +123,9 @@ export default function BookingConfirmPage() {
           <button onClick={handleDownloadPDF} style={{ flex:1, padding:'14px', background:'linear-gradient(135deg,#C9A84C,#9B7D35)', color:'#000', border:'none', borderRadius:6, fontSize:14, fontWeight:700, cursor:'pointer', fontFamily:'DM Sans,sans-serif', letterSpacing:1 }}>
             📄 Download PDF Receipt
           </button>
-          <a href={`https://wa.me/919368054835?text=Booking+Confirmed+${booking.bookingId}+for+${booking.roomName}+CheckIn:${booking.checkIn}`} target="_blank" rel="noreferrer"
-            style={{ flex:1, padding:'14px', background:'#25D366', color:'#FFF', border:'none', borderRadius:6, fontSize:14, fontWeight:700, cursor:'pointer', fontFamily:'DM Sans,sans-serif', letterSpacing:1, textDecoration:'none', textAlign:'center', display:'block' }}>
-            💬 Share on WhatsApp
+          <a href={whatsappURL} target="_blank" rel="noreferrer"
+            style={{ flex:1, padding:'14px', background:'#25D366', color:'#0b2e17', border:'none', borderRadius:6, fontSize:14, fontWeight:700, cursor:'pointer', fontFamily:'DM Sans,sans-serif', letterSpacing:1, textDecoration:'none', textAlign:'center', display:'block' }}>
+            💬 Send details on WhatsApp
           </a>
         </div>
         <div style={{ textAlign:'center', marginTop:20 }}>

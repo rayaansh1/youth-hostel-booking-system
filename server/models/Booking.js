@@ -12,6 +12,7 @@ const bookingSchema = new mongoose.Schema({
     enum: ['delux', 'ac', 'non-ac', 'dormitory', 'conference', 'lounge', 'dining', 'study']
   },
   roomName: { type: String, required: true },
+  plan: { type: String, default: '' },
   checkIn: { type: Date, required: true },
   checkOut: { type: Date, required: true },
   guests: { type: Number, default: 1 },

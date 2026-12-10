@@ -12,6 +12,8 @@ import ReviewsPage from './pages/ReviewsPage';
 import AvailabilityPage from './pages/AvailabilityPage';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 import AdminDashboard from './pages/AdminDashboard';
+import MobileCTA from './components/MobileCTA';
+import useReveal from './hooks/useReveal';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -19,10 +21,16 @@ function ScrollToTop() {
   return null;
 }
 
+function Reveal() {
+  useReveal();
+  return null;
+}
+
 export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <Reveal />
       <Navbar />
       <main style={{ minHeight: '100vh' }}>
         <Routes>
@@ -42,6 +50,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <MobileCTA />
     </Router>
   );
 }

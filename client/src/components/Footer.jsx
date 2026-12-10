@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import logoImg from '../assets/images/logo.png';
 
 export default function Footer() {
   return (
@@ -9,9 +8,7 @@ export default function Footer() {
         <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))', gap:40, marginBottom:48 }}>
           <div>
             <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:20 }}>
-              <div style={{ width:36, height:36, background:'rgba(201,168,76,0.1)', border:'1px solid rgba(201,168,76,0.2)', borderRadius:8, display:'flex', alignItems:'center', justifyContent:'center' }}>
-                <img src={logoImg} alt="logo" style={{ width:26, height:26, objectFit:'contain', filter:'brightness(0) invert(1)' }} />
-              </div>
+              <span className="brand__mark" aria-hidden="true">Y</span>
               <div>
                 <div style={{ fontFamily:'Playfair Display,serif', fontSize:15, fontWeight:700, color:'#FFF' }}>Youth Hostel Agra</div>
                 <div style={{ fontSize:9, color:'#C9A84C', letterSpacing:2 }}>GOVT. OF INDIA</div>
@@ -51,7 +48,7 @@ export default function Footer() {
           </div>
         </div>
         <div style={{ borderTop:'1px solid rgba(255,255,255,0.06)', paddingTop:24, display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12 }}>
-          <p style={{ fontSize:12, color:'rgba(255,255,255,0.25)' }}>© 2024 Youth Hostel Agra. Ministry of Youth Affairs & Sports, Govt. of India.</p>
+          <p style={{ fontSize:12, color:'rgba(255,255,255,0.25)' }}>© {new Date().getFullYear()} Youth Hostel Agra. Ministry of Youth Affairs & Sports, Govt. of India.</p>
           <p style={{ fontSize:12, color:'rgba(255,255,255,0.25)' }}>In-charge: Dr. Shravan Kumar Sehgal</p>
         </div>
       </div>
