@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import slideImg from '../assets/images/slide1.jpeg';
 import exploreTajMahal from '../assets/images/explore_taj_mahal.jpeg';
 import exploreAgraFort from '../assets/images/explore_agra_fort.jpg';
 import exploreFatehpur from '../assets/images/explore_fatehpur_sikri.jpg';
@@ -8,6 +7,7 @@ import exploreItmad from '../assets/images/explore_itmad_ul_daula.jpg';
 import exploreSikandra from '../assets/images/explore_sikandra.jpg';
 import exploreMehtab from '../assets/images/explore_mehtab_bagh.jpg';
 import exploreSaheed from '../assets/images/explore_saheed_park.jpg';
+import { WHATSAPP_NUMBER } from '../data/rooms';
 
 const PLACES = [
   { id:'taj-mahal', name:'Taj Mahal', dist:'3 km', emoji:'🕌',
@@ -57,105 +57,105 @@ const PLACES = [
 // Detail Page
 function ExploreDetailPage({ id }) {
   const place = PLACES.find(p => p.id === id);
-  const [imgErr, setImgErr] = useState(false);
   const [heroErr, setHeroErr] = useState(false);
 
   if (!place) return (
-    <div style={{ padding:'120px 24px', textAlign:'center' }}>
-      <h2 style={{ fontFamily:'Playfair Display,serif', fontSize:28, marginBottom:16 }}>Place not found</h2>
-      <Link to="/explore" style={{ color:'#8B6914', fontWeight:600 }}>← Back to Explore</Link>
+    <div className="v2" style={{ padding:'calc(var(--nav-h) + 48px) 16px 80px', textAlign:'center', minHeight:'60vh' }}>
+      <h2 className="title">Place not found</h2>
+      <Link to="/explore" className="btn btn-outline">← Back to Explore</Link>
     </div>
   );
 
+  const h2 = { font:'800 1.5rem var(--display)', color:'var(--navy)', letterSpacing:'-0.02em', margin:'0 0 14px' };
+
   return (
-    <div style={{ background:'#fff' }}>
+    <div className="v2" style={{ background:'var(--bg)' }}>
       {/* Hero */}
-      <div style={{ position:'relative', height:450, overflow:'hidden' }}>
+      <div style={{ position:'relative', height:'min(520px, 70vh)', minHeight:380, overflow:'hidden', background:'var(--navy)' }}>
         {!heroErr ? (
           <img src={place.heroImg} alt={place.name} style={{ width:'100%', height:'100%', objectFit:'cover' }} onError={()=>setHeroErr(true)} />
         ) : (
-          <div style={{ width:'100%', height:'100%', background:'linear-gradient(135deg,#F2EDE3,#C9A84C)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:100 }}>{place.emoji}</div>
+          <div style={{ width:'100%', height:'100%', background:'linear-gradient(135deg,var(--sky),var(--sky-2))', display:'flex', alignItems:'center', justifyContent:'center', fontSize:100 }}>{place.emoji}</div>
         )}
-        <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)' }} />
-        <div style={{ position:'absolute', bottom:0, left:0, right:0, padding:'0 6vw 48px' }}>
-          <Link to="/explore" style={{ fontSize:13, color:'rgba(255,255,255,0.75)', textDecoration:'none', display:'inline-flex', alignItems:'center', gap:6, marginBottom:16 }}>← All Attractions</Link>
-          <div style={{ fontSize:11, fontWeight:700, letterSpacing:3, color:'#C9A84C', textTransform:'uppercase', marginBottom:8 }}>{place.dist} from Youth Hostel Agra</div>
-          <h1 style={{ fontFamily:'Playfair Display,serif', fontSize:'clamp(2rem,5vw,3.5rem)', fontWeight:800, color:'#fff' }}>{place.name}</h1>
-          <p style={{ fontSize:16, color:'rgba(255,255,255,0.8)', marginTop:8 }}>{place.tagline}</p>
+        <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top, rgba(6,26,58,0.85) 0%, rgba(6,26,58,0.3) 55%, rgba(6,26,58,0.15) 100%)' }} />
+        <div className="container" style={{ position:'absolute', bottom:0, left:0, right:0, paddingBottom:40, color:'#fff' }}>
+          <Link to="/explore" style={{ fontSize:13, color:'rgba(255,255,255,0.85)', textDecoration:'none', display:'inline-flex', alignItems:'center', gap:6, marginBottom:14 }}>← All Attractions</Link>
+          <div style={{ font:'700 12px var(--display)', letterSpacing:'0.18em', color:'#A9C7F5', textTransform:'uppercase', marginBottom:8 }}>{place.dist} from Youth Hostel Agra</div>
+          <h1 style={{ font:'800 clamp(2rem,5vw,3.4rem)/1.1 var(--display)', letterSpacing:'-0.03em', color:'#fff' }}>{place.name}</h1>
+          <p style={{ fontSize:16, color:'rgba(255,255,255,0.88)', marginTop:8 }}>{place.tagline}</p>
         </div>
       </div>
 
-      <div style={{ maxWidth:1100, margin:'0 auto', padding:'64px 24px' }}>
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 360px', gap:56, alignItems:'start' }}>
-          <div>
-            <p style={{ fontSize:16, color:'#4A4A4A', lineHeight:1.9, marginBottom:32 }}>{place.desc}</p>
-            <h2 style={{ fontFamily:'Playfair Display,serif', fontSize:24, fontWeight:700, color:'#1A1A1A', marginBottom:14 }}>History</h2>
-            <div style={{ width:40, height:3, background:'#C9A84C', borderRadius:2, marginBottom:20 }} />
-            <p style={{ fontSize:15, color:'#4A4A4A', lineHeight:1.9, marginBottom:36 }}>{place.history}</p>
-            <h2 style={{ fontFamily:'Playfair Display,serif', fontSize:24, fontWeight:700, color:'#1A1A1A', marginBottom:14 }}>Visitor Tips</h2>
-            <div style={{ width:40, height:3, background:'#C9A84C', borderRadius:2, marginBottom:20 }} />
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14 }}>
-              {place.tips.map((tip,i) => (
-                <div key={i} style={{ display:'flex', gap:12, padding:'16px 18px', background:'#F8F6F1', border:'1px solid #E8E2D9', borderRadius:12 }}>
-                  <div style={{ width:22, height:22, borderRadius:'50%', background:'#2E7D32', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-                    <span style={{ color:'#fff', fontSize:11, fontWeight:700 }}>✓</span>
+      <section className="section" style={{ paddingTop:56 }}>
+        <div className="container">
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap:40, alignItems:'start' }}>
+            <div style={{ gridColumn:'span 1' }}>
+              <p className="lead" style={{ color:'var(--text)', marginBottom:32 }}>{place.desc}</p>
+              <h2 style={h2}>History</h2>
+              <p className="prose" style={{ marginBottom:36 }}>{place.history}</p>
+              <h2 style={h2}>Visitor Tips</h2>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap:14 }}>
+                {place.tips.map((tip,i) => (
+                  <div key={i} style={{ display:'flex', gap:12, padding:'16px 18px', background:'var(--bg-soft)', border:'1px solid var(--line)', borderRadius:12 }}>
+                    <div style={{ width:22, height:22, borderRadius:'50%', background:'var(--green)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                      <span style={{ color:'#fff', fontSize:11, fontWeight:700 }}>✓</span>
+                    </div>
+                    <p style={{ fontSize:14, color:'var(--text)', lineHeight:1.6 }}>{tip}</p>
                   </div>
-                  <p style={{ fontSize:13, color:'#4A4A4A', lineHeight:1.6 }}>{tip}</p>
+                ))}
+              </div>
+              <div className="panel" style={{ marginTop:40, background:'var(--sky)', borderColor:'var(--sky-2)' }}>
+                <div style={{ font:'800 20px var(--display)', color:'var(--navy)', marginBottom:8 }}>Stay Nearby</div>
+                <p style={{ fontSize:14.5, color:'var(--muted)', marginBottom:20 }}>Youth Hostel Agra is just {place.dist} from {place.name}. Plan your affordable stay with us.</p>
+                <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>
+                  <Link to="/rooms" className="btn btn-primary">Book Stay</Link>
+                  <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="btn btn-wa">WhatsApp</a>
                 </div>
-              ))}
-            </div>
-            <div style={{ marginTop:48, padding:'28px 32px', background:'#1A1A1A', borderRadius:18 }}>
-              <div style={{ fontFamily:'Playfair Display,serif', fontSize:20, fontWeight:700, color:'#fff', marginBottom:8 }}>Stay Nearby</div>
-              <p style={{ fontSize:14, color:'rgba(255,255,255,0.6)', marginBottom:20 }}>Youth Hostel Agra is just {place.dist} from {place.name}. Book your affordable stay now!</p>
-              <div style={{ display:'flex', gap:12 }}>
-                <Link to="/rooms" style={{ padding:'12px 24px', background:'#fff', color:'#1A1A1A', borderRadius:8, fontSize:14, fontWeight:700, textDecoration:'none' }}>Book Stay</Link>
-                <a href="https://wa.me/919368054835" target="_blank" rel="noreferrer" style={{ padding:'12px 24px', background:'#25D366', color:'#fff', borderRadius:8, fontSize:14, fontWeight:600, textDecoration:'none' }}>WhatsApp</a>
               </div>
             </div>
-          </div>
 
-          {/* Sidebar facts */}
-          <div style={{ position:'sticky', top:100 }}>
-            <div style={{ background:'#F8F6F1', border:'1px solid #E8E2D9', borderRadius:18, padding:'28px 24px', marginBottom:20 }}>
-              <h3 style={{ fontFamily:'Playfair Display,serif', fontSize:18, fontWeight:700, color:'#1A1A1A', marginBottom:20 }}>Key Facts</h3>
-              {Object.entries(place.facts).map(([k,v]) => (
-                <div key={k} style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:14, paddingBottom:14, borderBottom:'1px solid #E8E2D9' }}>
-                  <span style={{ fontSize:12, color:'#7A7A7A', textTransform:'uppercase', letterSpacing:1, fontWeight:600, flex:1 }}>{k.replace(/-/g,' ')}</span>
-                  <span style={{ fontSize:13, color:'#1A1A1A', fontWeight:600, textAlign:'right', flex:1.5 }}>{v}</span>
-                </div>
-              ))}
-            </div>
-            <div style={{ background:'#FDF8EE', border:'1px solid #E8D5A0', borderRadius:18, padding:'24px' }}>
-              <div style={{ fontSize:12, fontWeight:700, color:'#8B6914', letterSpacing:2, textTransform:'uppercase', marginBottom:8 }}>Distance from Hostel</div>
-              <div style={{ fontFamily:'Playfair Display,serif', fontSize:28, fontWeight:800, color:'#8B6914' }}>{place.dist}</div>
-              <div style={{ fontSize:13, color:'#7A7A7A', marginTop:4 }}>Youth Hostel Agra</div>
-            </div>
+            {/* Sidebar facts */}
+            <aside>
+              <div className="panel" style={{ marginBottom:20 }}>
+                <h2 style={{ marginBottom:16 }}>Key Facts</h2>
+                {Object.entries(place.facts).map(([k,v],idx,arr) => (
+                  <div key={k} style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:12, padding:'12px 0', borderBottom: idx===arr.length-1?'none':'1px solid var(--line)' }}>
+                    <span style={{ fontSize:12, color:'var(--muted)', textTransform:'uppercase', letterSpacing:'0.08em', fontWeight:700, flex:1 }}>{k.replace(/([A-Z])/g,' $1')}</span>
+                    <span style={{ fontSize:14, color:'var(--navy)', fontWeight:600, textAlign:'right', flex:1.5 }}>{v}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="panel" style={{ background:'var(--sky)', borderColor:'var(--sky-2)' }}>
+                <div style={{ font:'700 12px var(--display)', color:'var(--blue)', letterSpacing:'0.16em', textTransform:'uppercase', marginBottom:8 }}>Distance from Hostel</div>
+                <div style={{ font:'800 28px var(--display)', color:'var(--navy)' }}>{place.dist}</div>
+                <div style={{ fontSize:13, color:'var(--muted)', marginTop:4 }}>Youth Hostel Agra</div>
+              </div>
+            </aside>
           </div>
         </div>
+      </section>
 
-        {/* Other places */}
-        <div style={{ marginTop:72 }}>
-          <h2 style={{ fontFamily:'Playfair Display,serif', fontSize:28, fontWeight:700, color:'#1A1A1A', marginBottom:8 }}>Other Attractions</h2>
-          <div style={{ width:40, height:3, background:'#C9A84C', borderRadius:2, marginBottom:32 }} />
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))', gap:20 }}>
+      {/* Other places */}
+      <section className="section section--alt" style={{ paddingTop:64, paddingBottom:72 }}>
+        <div className="container">
+          <h2 className="title" style={{ fontSize:'1.9rem', marginTop:0 }}>Other Attractions</h2>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap:20 }}>
             {PLACES.filter(p=>p.id!==id).slice(0,4).map(p => (
               <Link key={p.id} to={`/explore/${p.id}`} style={{ textDecoration:'none' }}>
-                <div className="card">
+                <div className="room-card">
                   <div style={{ height:150, overflow:'hidden' }}>
-                    <img src={p.img} alt={p.name} style={{ width:'100%', height:'100%', objectFit:'cover', transition:'transform 0.5s' }}
-                      onMouseEnter={e=>e.target.style.transform='scale(1.06)'}
-                      onMouseLeave={e=>e.target.style.transform='scale(1)'} />
+                    <img src={p.img} alt={p.name} style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                   </div>
                   <div style={{ padding:'14px 16px' }}>
-                    <div style={{ fontFamily:'Playfair Display,serif', fontSize:15, fontWeight:700, color:'#1A1A1A', marginBottom:4 }}>{p.name}</div>
-                    <div style={{ fontSize:12, color:'#8B6914', fontWeight:600 }}>{p.dist} away</div>
+                    <div style={{ font:'800 16px var(--display)', color:'var(--navy)', marginBottom:4 }}>{p.name}</div>
+                    <div style={{ fontSize:13, color:'var(--blue)', fontWeight:600 }}>{p.dist} away</div>
                   </div>
                 </div>
               </Link>
             ))}
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
@@ -164,38 +164,34 @@ function ExploreDetailPage({ id }) {
 function ExploreListPage() {
   const [imgErr, setImgErr] = useState({});
   return (
-    <div style={{ background:'#fff' }}>
-      <div style={{ position:'relative', height:320, overflow:'hidden' }}>
-        <img src={PLACES[0].img} alt="Explore Agra" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
-        <div style={{ position:'absolute', inset:0, background:'linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.25) 100%)' }} />
-        <div style={{ position:'absolute', inset:0, display:'flex', flexDirection:'column', justifyContent:'center', padding:'0 6vw' }}>
-          <span style={{ fontSize:11, fontWeight:700, letterSpacing:3.5, textTransform:'uppercase', color:'#C9A84C', marginBottom:10 }}>Discover</span>
-          <h1 style={{ fontFamily:'Playfair Display,serif', fontSize:'clamp(2rem,5vw,3.2rem)', fontWeight:800, color:'#fff', marginBottom:12 }}>Explore Agra</h1>
-          <p style={{ fontSize:15, color:'rgba(255,255,255,0.8)', maxWidth:480 }}>UNESCO World Heritage Sites and magnificent monuments — all within easy reach from Youth Hostel Agra.</p>
+    <div className="v2" style={{ background:'var(--bg)' }}>
+      <header className="page-head">
+        <div className="container">
+          <span className="eyebrow">Discover</span>
+          <h1>Explore Agra</h1>
+          <p className="lead" style={{ maxWidth:560 }}>UNESCO World Heritage Sites and magnificent monuments, all within easy reach of Youth Hostel Agra.</p>
         </div>
-      </div>
+      </header>
 
-      <section style={{ padding:'72px 24px' }}>
-        <div style={{ maxWidth:1200, margin:'0 auto' }}>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(340px,1fr))', gap:28 }}>
+      <section className="section section--alt" style={{ paddingTop:56 }}>
+        <div className="container">
+          <div className="grid" style={{ gridTemplateColumns:'repeat(auto-fill,minmax(min(100%,340px),1fr))' }}>
             {PLACES.map(p => (
               <Link key={p.id} to={`/explore/${p.id}`} style={{ textDecoration:'none' }}>
-                <div className="card">
-                  <div style={{ height:240, overflow:'hidden', position:'relative' }}>
+                <div className="room-card">
+                  <div style={{ height:230, overflow:'hidden', position:'relative' }}>
                     {!imgErr[p.id] ? (
-                      <img src={p.img} alt={p.name} style={{ width:'100%', height:'100%', objectFit:'cover', transition:'transform 0.5s' }}
-                        onError={()=>setImgErr(e=>({...e,[p.id]:true}))}
-                        onMouseEnter={e=>e.target.style.transform='scale(1.06)'}
-                        onMouseLeave={e=>e.target.style.transform='scale(1)'} />
+                      <img src={p.img} alt={p.name} style={{ width:'100%', height:'100%', objectFit:'cover' }}
+                        onError={()=>setImgErr(e=>({...e,[p.id]:true}))} />
                     ) : (
-                      <div style={{ width:'100%', height:'100%', background:'linear-gradient(135deg,#F2EDE3,#E8D5A0)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:70 }}>{p.emoji}</div>
+                      <div style={{ width:'100%', height:'100%', background:'linear-gradient(135deg,var(--sky),var(--sky-2))', display:'flex', alignItems:'center', justifyContent:'center', fontSize:70 }}>{p.emoji}</div>
                     )}
-                    <div style={{ position:'absolute', top:14, right:14, background:'rgba(255,255,255,0.93)', borderRadius:50, padding:'4px 14px', fontSize:11, fontWeight:600, color:'#8B6914' }}>{p.dist}</div>
+                    <span className="badge" style={{ position:'absolute', top:14, right:14 }}>{p.dist}</span>
                   </div>
-                  <div style={{ padding:'20px 24px' }}>
-                    <h3 style={{ fontFamily:'Playfair Display,serif', fontSize:21, fontWeight:700, color:'#1A1A1A', marginBottom:8 }}>{p.name}</h3>
-                    <p style={{ fontSize:14, color:'#7A7A7A', lineHeight:1.65, marginBottom:14 }}>{p.desc}</p>
-                    <span style={{ fontSize:13, fontWeight:600, color:'#8B6914', display:'flex', alignItems:'center', gap:4 }}>Explore More →</span>
+                  <div className="room-card__body">
+                    <h3>{p.name}</h3>
+                    <p>{p.desc}</p>
+                    <span style={{ marginTop:'auto', fontSize:14, fontWeight:700, color:'var(--blue)' }}>Explore More →</span>
                   </div>
                 </div>
               </Link>

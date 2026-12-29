@@ -3,8 +3,9 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 const LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Rooms', to: '/rooms' },
-  { label: 'Explore', to: '/explore' },
+  { label: 'Youth Office', to: '/youth-office' },
+  { label: 'Rooms & Spaces', to: '/rooms' },
+  { label: 'Explore Agra', to: '/explore' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -53,34 +54,43 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`nav${scrolled ? ' nav--scrolled' : ''}`}>
-        <div className="container nav__inner">
-          <Link to="/" className="brand" aria-label="Youth Hostel Agra — home">
-            <span className="brand__mark" aria-hidden="true">Y</span>
-            <span>
-              <span className="brand__name" style={{ display: 'block' }}>Youth Hostel Agra</span>
-              <span className="brand__sub">Est. 1956 · Govt. of India</span>
-            </span>
-          </Link>
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="gov-strip">
+          <div className="container gov-strip__in">
+            <span><b>Ministry of Youth Affairs &amp; Sports</b></span>
+            <span className="gov-strip__hi" lang="hi">युवा कार्यक्रम एवं खेल मंत्रालय</span>
+          </div>
+        </div>
 
-          <nav className="nav__links" aria-label="Main">
-            {LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>{l.label}</NavLink>
-            ))}
-          </nav>
+        <div className="nav">
+          <div className="container nav__inner">
+            <Link to="/" className="brand" aria-label="Youth Hostel Agra, home">
+              <span className="brand__mark" aria-hidden="true">YH</span>
+              <span>
+                <span className="brand__name">Youth Hostel Agra</span>
+                <span className="brand__sub">Est. 1956 · Government approved</span>
+              </span>
+            </Link>
 
-          <div className="nav__actions">
-            {user ? (
-              <>
-                {user.role === 'admin' && <Link to="/admin" className="nav__admin">Admin</Link>}
-                <button onClick={logout} className="btn btn-ghost" style={{ minHeight: 40, padding: '0 16px' }}>Logout</button>
-              </>
-            ) : (
-              <Link to="/rooms" className="btn btn-gold" style={{ minHeight: 42 }}>Book now</Link>
-            )}
-            <button className="burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
-              <span /><span /><span />
-            </button>
+            <nav className="nav__links" aria-label="Main">
+              {LINKS.map((l) => (
+                <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkClass}>{l.label}</NavLink>
+              ))}
+            </nav>
+
+            <div className="nav__actions">
+              {user ? (
+                <>
+                  {user.role === 'admin' && <Link to="/admin" className="nav__admin">Admin</Link>}
+                  <button onClick={logout} className="btn btn-outline" style={{ minHeight: 40, padding: '0 16px' }}>Logout</button>
+                </>
+              ) : (
+                <Link to="/rooms" className="btn btn-primary" style={{ minHeight: 42 }}>Book now</Link>
+              )}
+              <button className="burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
+                <span /><span /><span />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -94,8 +104,8 @@ export default function Navbar() {
           {[...LINKS, ...DRAWER_EXTRA].map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'} className={({ isActive }) => `drawer__link${isActive ? ' is-active' : ''}`}>{l.label}</NavLink>
           ))}
-          <Link to="/rooms" className="btn btn-gold btn-block" style={{ marginTop: 28, minHeight: 54 }}>Book now</Link>
-          {user && <button onClick={logout} className="btn btn-ghost btn-block" style={{ marginTop: 12 }}>Logout</button>}
+          <Link to="/rooms" className="btn btn-primary btn-block btn-lg" style={{ marginTop: 28 }}>Book now</Link>
+          {user && <button onClick={logout} className="btn btn-outline btn-block" style={{ marginTop: 12 }}>Logout</button>}
         </div>
       )}
     </>

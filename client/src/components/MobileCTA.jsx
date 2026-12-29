@@ -17,7 +17,7 @@ export default function MobileCTA() {
   if (hidden) return null;
   return (
     <div className="mobile-cta">
-      <Link to="/rooms" className="btn btn-gold">Book now</Link>
+      <Link to="/rooms" className="btn btn-primary">Book now</Link>
       <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="btn btn-wa">WhatsApp</a>
     </div>
   );

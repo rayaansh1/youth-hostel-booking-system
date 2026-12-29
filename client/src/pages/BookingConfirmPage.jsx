@@ -85,42 +85,42 @@ export default function BookingConfirmPage() {
   };
 
   return (
-    <div style={{ background:'#0D0D0D', minHeight:'100vh', padding:'120px 24px 80px' }}>
+    <div className="v2" style={{ minHeight:'100vh', padding:'calc(var(--nav-h) + 40px) 24px 80px', background:'var(--bg-soft)' }}>
       <div style={{ maxWidth:600, margin:'0 auto' }}>
         <div style={{ textAlign:'center', marginBottom:40 }}>
-          <div style={{ width:80, height:80, borderRadius:'50%', background:'linear-gradient(135deg,#C9A84C,#9B7D35)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 20px', fontSize:36 }}>✓</div>
-          <h1 style={{ fontFamily:'Playfair Display,serif', fontSize:'2rem', color:'#FFF', marginBottom:8 }}>Request received</h1>
-          <p style={{ color:'#888', fontSize:15 }}>Your booking request is in. The hostel will confirm it on WhatsApp or phone. Send the details below on WhatsApp to get a faster reply.</p>
+          <div style={{ width:80, height:80, borderRadius:'50%', background:'var(--navy)', color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 20px', fontSize:36 }}>✓</div>
+          <h1 style={{ fontFamily:'var(--display)', fontSize:'2rem', color:'var(--navy)', marginBottom:8 }}>Request received</h1>
+          <p style={{ color:'var(--muted)', fontSize:15 }}>Your booking request is in. The hostel will confirm it on WhatsApp or phone. Send the details below on WhatsApp to get a faster reply.</p>
         </div>
 
-        <div style={{ background:'#1A1A1A', border:'1px solid rgba(201,168,76,0.3)', borderRadius:12, overflow:'hidden', marginBottom:24 }}>
-          <div style={{ background:'linear-gradient(135deg,#C9A84C,#9B7D35)', padding:'20px 28px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+        <div style={{ background:'#fff', border:'1px solid var(--line)', boxShadow:'var(--shadow-2)', borderRadius:12, overflow:'hidden', marginBottom:24 }}>
+          <div style={{ background:'var(--navy)', padding:'20px 28px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
             <div>
-              <div style={{ fontFamily:'Playfair Display,serif', fontSize:18, fontWeight:700, color:'#000' }}>Youth Hostel Agra</div>
-              <div style={{ fontSize:11, color:'rgba(0,0,0,0.6)' }}>Ministry of Youth Affairs & Sports</div>
+              <div style={{ fontFamily:'Playfair Display,serif', fontSize:18, fontWeight:700, color:'#fff' }}>Youth Hostel Agra</div>
+              <div style={{ fontSize:11, color:'#B9CDF0' }}>Ministry of Youth Affairs & Sports</div>
             </div>
             <div style={{ textAlign:'right' }}>
-              <div style={{ fontSize:11, color:'rgba(0,0,0,0.5)' }}>BOOKING RECEIPT</div>
-              <div style={{ fontSize:13, fontWeight:700, color:'#000' }}>{new Date().toLocaleDateString('en-IN')}</div>
+              <div style={{ fontSize:11, color:'#B9CDF0' }}>BOOKING RECEIPT</div>
+              <div style={{ fontSize:13, fontWeight:700, color:'#fff' }}>{new Date().toLocaleDateString('en-IN')}</div>
             </div>
           </div>
           <div style={{ padding:'24px 28px' }}>
-            <div style={{ textAlign:'center', background:'rgba(201,168,76,0.05)', border:'1px solid rgba(201,168,76,0.2)', borderRadius:8, padding:'16px', marginBottom:24 }}>
-              <div style={{ fontSize:12, color:'#888', marginBottom:4 }}>Booking Reference</div>
-              <div style={{ fontFamily:'Playfair Display,serif', fontSize:28, fontWeight:800, color:'#C9A84C', letterSpacing:3 }}>{booking.bookingId}</div>
-              <div style={{ fontSize:11, color:'#666', marginTop:4 }}>Show this ID at check-in</div>
+            <div style={{ textAlign:'center', background:'var(--sky)', border:'1px solid var(--sky-2)', borderRadius:8, padding:'16px', marginBottom:24 }}>
+              <div style={{ fontSize:12, color:'var(--muted)', marginBottom:4 }}>Booking Reference</div>
+              <div style={{ fontFamily:'var(--display)', fontSize:28, fontWeight:800, color:'var(--navy)', letterSpacing:3 }}>{booking.bookingId}</div>
+              <div style={{ fontSize:11, color:'var(--muted)', marginTop:4 }}>Show this ID at check-in</div>
             </div>
             {[['Guest Name',booking.guestName],['Room Type',booking.roomName + (booking.plan ? ' · ' + booking.plan : '')],['Check-In',formatDate(booking.checkIn)],['Check-Out',formatDate(booking.checkOut)],['No. of Guests',booking.guests],['Amount',formatINR(amount)],['Status','Pending confirmation']].map(([l,v]) => (
-              <div key={l} style={{ display:'flex', justifyContent:'space-between', padding:'10px 0', borderBottom:'1px solid rgba(255,255,255,0.05)' }}>
-                <span style={{ fontSize:13, color:'#888' }}>{l}</span>
-                <span style={{ fontSize:13, fontWeight:600, color:l==='Status'?'#F5B83D':l==='Amount'?'#C9A84C':'#FFF' }}>{v}</span>
+              <div key={l} style={{ display:'flex', justifyContent:'space-between', padding:'10px 0', borderBottom:'1px solid var(--line)' }}>
+                <span style={{ fontSize:13, color:'var(--muted)' }}>{l}</span>
+                <span style={{ fontSize:13, fontWeight:600, color:l==='Status'?'#B45309':'var(--navy)' }}>{v}</span>
               </div>
             ))}
           </div>
         </div>
 
         <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>
-          <button onClick={handleDownloadPDF} style={{ flex:1, padding:'14px', background:'linear-gradient(135deg,#C9A84C,#9B7D35)', color:'#000', border:'none', borderRadius:6, fontSize:14, fontWeight:700, cursor:'pointer', fontFamily:'DM Sans,sans-serif', letterSpacing:1 }}>
+          <button onClick={handleDownloadPDF} style={{ flex:1, padding:'14px', background:'var(--navy)', color:'#fff', border:'none', borderRadius:6, fontSize:14, fontWeight:700, cursor:'pointer', fontFamily:'DM Sans,sans-serif', letterSpacing:1 }}>
             📄 Download PDF Receipt
           </button>
           <a href={whatsappURL} target="_blank" rel="noreferrer"
@@ -129,7 +129,7 @@ export default function BookingConfirmPage() {
           </a>
         </div>
         <div style={{ textAlign:'center', marginTop:20 }}>
-          <Link to="/" style={{ color:'#C9A84C', textDecoration:'none', fontSize:14 }}>← Back to Home</Link>
+          <Link to="/" style={{ color:'var(--navy)', textDecoration:'none', fontSize:14, fontWeight:600 }}>← Back to Home</Link>
         </div>
       </div>
     </div>

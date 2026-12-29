@@ -28,6 +28,8 @@ export default function BookingPage() {
     checkIn: params.get('checkIn') || '',
     checkOut: params.get('checkOut') || '',
     guests: params.get('guests') || '1',
+    hours: '2',
+    startTime: '',
     plan: params.get('plan') || '',
     specialRequests: '',
   }));
@@ -40,7 +42,7 @@ export default function BookingPage() {
       <div className="v2 container" style={{ padding: 'calc(var(--nav-h) + 80px) 24px', textAlign: 'center' }}>
         <h1 className="title">We couldn't find that room</h1>
         <p className="lead" style={{ marginBottom: 24 }}>The link may be old. Pick a room from the list.</p>
-        <Link to="/rooms" className="btn btn-gold">View all rooms</Link>
+        <Link to="/rooms" className="btn btn-primary">View all rooms</Link>
       </div>
     );
   }
@@ -48,7 +50,13 @@ export default function BookingPage() {
   const nightly = isNightly(product);
   const planId = form.plan || product.plans[0].id;
   const nights = nightly ? nightsBetween(form.checkIn, form.checkOut) : 0;
-  const { plan, total } = quote(product, planId, nights);
+  const selected = product.plans.find((p) => p.id === planId) || product.plans[0];
+  const fixedGuests = selected.fixedGuests;
+  const guestCount = fixedGuests || Number(form.guests) || 1;
+  const hours = Number(form.hours) || 1;
+  const { plan, total, detail } = quote(product, planId, { nights, guests: guestCount, hours });
+  const minG = product.minGuests || 1;
+  const maxG = fixedGuests || product.maxGuests || 10;
 
   const set = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -72,8 +80,9 @@ export default function BookingPage() {
       if (!form.checkOut) e.checkOut = 'Choose a check-out date.';
       else if (form.checkOut <= form.checkIn) e.checkOut = 'Check-out must be after check-in.';
     }
-    const g = Number(form.guests);
-    if (!(g >= 1 && g <= 10)) e.guests = 'Guests must be between 1 and 10.';
+    const g = guestCount;
+    if (!(g >= minG && g <= maxG)) e.guests = minG > 1 ? `Groups must be ${minG} to ${maxG} people.` : `Guests must be between 1 and ${maxG}.`;
+    if (product.hourly && !(hours >= 1 && hours <= 12)) e.hours = 'Choose 1 to 12 hours.';
     return e;
   };
 
@@ -98,9 +107,13 @@ export default function BookingPage() {
       plan: plan.label,
       checkIn: new Date(form.checkIn).toISOString(),
       checkOut: new Date(checkOut).toISOString(),
-      guests: Number(form.guests),
+      guests: guestCount,
       totalAmount: total,
-      specialRequests: form.specialRequests.trim(),
+      specialRequests: [
+        product.needsTime && form.startTime ? `Start time: ${form.startTime}` : '',
+        product.hourly ? `Hours: ${hours}` : '',
+        form.specialRequests.trim(),
+      ].filter(Boolean).join(' | '),
     };
 
     setLoading(true);
@@ -135,7 +148,7 @@ export default function BookingPage() {
     <div className="v2" style={{ paddingTop: 'calc(var(--nav-h) + 32px)', paddingBottom: 72 }}>
       <div className="container">
         <nav aria-label="Breadcrumb" style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 12 }}>
-          <Link to="/rooms" style={{ textDecoration: 'none', color: 'var(--gold-light)' }}>← All rooms</Link>
+          <Link to="/rooms" style={{ textDecoration: 'none', color: 'inherit' }}>← All rooms</Link>
         </nav>
         <span className="eyebrow">Reserve your stay</span>
         <h1 className="title" style={{ marginBottom: 32 }}>Book {product.name}</h1>
@@ -152,7 +165,7 @@ export default function BookingPage() {
                     <label>{product.kind === 'stay' ? 'Rate' : 'Package'}</label>
                     <div className="plan-options" role="radiogroup">
                       {product.plans.map((p) => (
-                        <label key={p.id} className={`plan-option${planId === p.id ? ' is-selected' : ''}`} style={{ textTransform: 'none', letterSpacing: 0, fontSize: 15, color: '#fff', fontWeight: 500 }}>
+                        <label key={p.id} className={`plan-option${planId === p.id ? ' is-selected' : ''}`} style={{ textTransform: 'none', letterSpacing: 0, fontSize: 15, fontWeight: 500 }}>
                           <span><input type="radio" name="plan" value={p.id} checked={planId === p.id} onChange={set('plan')} /> &nbsp;{p.label}</span>
                           <b>{formatINR(p.price)}</b>
                         </label>
@@ -172,8 +185,18 @@ export default function BookingPage() {
                   <div />
                 )}
                 <Field id="guests" label={nightly ? 'Guests' : 'Expected people'} error={errors.guests}>
-                  <input className="input" type="number" inputMode="numeric" min="1" max="10" value={form.guests} onChange={set('guests')} {...aria('guests')} />
+                  <input className="input" type="number" inputMode="numeric" min={minG} max={maxG} value={fixedGuests || form.guests} disabled={!!fixedGuests} onChange={set('guests')} {...aria('guests')} />
                 </Field>
+                {product.needsTime && (
+                  <Field id="startTime" label="Start time">
+                    <input className="input" type="time" value={form.startTime} onChange={set('startTime')} id="f-startTime" />
+                  </Field>
+                )}
+                {product.hourly && (
+                  <Field id="hours" label="Hours" error={errors.hours}>
+                    <input className="input" type="number" inputMode="numeric" min="1" max="12" value={form.hours} onChange={set('hours')} {...aria('hours')} />
+                  </Field>
+                )}
               </div>
             </section>
 
@@ -195,25 +218,26 @@ export default function BookingPage() {
               </div>
             </section>
 
-            <button type="submit" className="btn btn-gold btn-block" disabled={loading} style={{ marginTop: 24, minHeight: 56, fontSize: 16 }}>
+            <button type="submit" className="btn btn-primary btn-block" disabled={loading} style={{ marginTop: 24, minHeight: 56, fontSize: 16 }}>
               {loading ? 'Sending request…' : `Request booking · ${formatINR(total)}`}
             </button>
             <p style={{ textAlign: 'center', fontSize: 13, color: 'var(--muted)', marginTop: 12 }}>
-              No payment now. The hostel confirms your request on WhatsApp or phone.
+              No payment needed now (online payment coming soon). The hostel confirms your request on WhatsApp or phone.
             </p>
           </form>
 
           <aside className="summary" aria-label="Booking summary">
-            <img src={product.img} alt={product.name} />
+            <img src={product.photos[0]} alt={product.name} />
             <div className="summary__body">
-              <h2 style={{ font: '700 20px "Playfair Display", serif', color: '#fff', marginBottom: 4 }}>{product.name}</h2>
+              <h2 style={{ font: '800 20px var(--display)', color: 'var(--navy)', marginBottom: 4 }}>{product.name}</h2>
               <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 12 }}>{product.desc}</p>
               <div className="summary__row"><span>Rate</span><b>{plan.label} · {formatINR(plan.price)}</b></div>
               <div className="summary__row"><span>{nightly ? 'Check-in' : 'Date'}</span><b>{formatDate(form.checkIn)}</b></div>
               {nightly && <div className="summary__row"><span>Check-out</span><b>{formatDate(form.checkOut)}</b></div>}
               {nightly && <div className="summary__row"><span>Nights</span><b>{nights > 0 ? nights : '—'}</b></div>}
-              <div className="summary__row"><span>Guests</span><b>{form.guests || '—'}</b></div>
-              <div className="summary__total"><span style={{ color: '#fff', fontWeight: 700 }}>Total</span><strong>{formatINR(total)}</strong></div>
+              <div className="summary__row"><span>Guests</span><b>{guestCount}</b></div>
+              <div className="summary__row"><span>Calculation</span><b>{detail}</b></div>
+              <div className="summary__total"><span style={{ color: 'var(--navy)', fontWeight: 700 }}>Total</span><strong>{formatINR(total)}</strong></div>
               <div className="room-card__tags" style={{ marginTop: 16 }}>
                 {product.amenities.map((a) => <span key={a} className="tag">✓ {a}</span>)}
               </div>

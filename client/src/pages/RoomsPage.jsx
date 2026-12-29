@@ -2,15 +2,15 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import RoomCard from '../components/RoomCard';
 import SearchBar from '../components/SearchBar';
-import { PRODUCTS, minPrice } from '../data/rooms';
+import PhotoCarousel from '../components/PhotoCarousel';
+import { PRODUCTS, RESOURCE_CENTRE, PARKING, minPrice } from '../data/rooms';
 import { nightsBetween, formatDate } from '../utils/dates';
-import heroImg from '../assets/images/slide1.jpeg';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
-  { id: 'stay', label: 'Rooms & beds' },
-  { id: 'venue', label: 'Venues' },
-  { id: 'dining', label: 'Dining' },
+  { id: 'rooms', label: 'Rooms' },
+  { id: 'dorms', label: 'Dormitories' },
+  { id: 'spaces', label: 'Halls & dining' },
 ];
 
 export default function RoomsPage() {
@@ -34,7 +34,7 @@ export default function RoomsPage() {
   }, [hasDates, checkIn, checkOut, guests, params]);
 
   const list = useMemo(() => {
-    const base = filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.kind === filter);
+    const base = filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.group === filter);
     if (sort === 'low') return [...base].sort((a, b) => minPrice(a) - minPrice(b));
     if (sort === 'high') return [...base].sort((a, b) => minPrice(b) - minPrice(a));
     return base;
@@ -42,11 +42,11 @@ export default function RoomsPage() {
 
   return (
     <div className="v2">
-      <header className="page-head" style={{ backgroundImage: `linear-gradient(180deg, rgba(13,13,13,0.7), #0D0D0D), url(${heroImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <header className="page-head">
         <div className="container">
           <span className="eyebrow">Accommodation</span>
-          <h1>Rooms, venues &amp; dining</h1>
-          <p className="lead" style={{ maxWidth: 560 }}>Affordable stays by the Government of India, from dormitory beds to air-conditioned rooms.</p>
+          <h1>Rooms, halls &amp; facilities</h1>
+          <p className="lead" style={{ maxWidth: 600 }}>Government-run stays by the Ministry of Youth Affairs &amp; Sports, from student dormitory beds to air-conditioned rooms.</p>
         </div>
       </header>
 
@@ -77,8 +77,19 @@ export default function RoomsPage() {
           </div>
 
           <div className="grid grid--rooms">
-            {list.map((p) => <RoomCard key={p.id} product={p} nights={hasDates ? nights : 0} search={search} />)}
+            {list.map((p) => <RoomCard key={p.id} product={p} nights={hasDates ? nights : 0} guests={Number(guests) || 1} search={search} />)}
           </div>
+
+          {(filter === 'all' || filter === 'spaces') && (
+            <div className="grid grid--rooms" style={{ marginTop: 32 }}>
+              {[RESOURCE_CENTRE, PARKING].map((x) => (
+                <article key={x.name} className="room-card">
+                  <div className="room-card__media"><PhotoCarousel photos={x.photos} alt={x.name} /><span className="badge">{x.tag}</span></div>
+                  <div className="room-card__body"><h3>{x.name}</h3><p style={{ color: 'var(--muted)', fontSize: 14 }}>{x.desc}</p></div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

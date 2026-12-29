@@ -4,7 +4,7 @@ import { todayISO, addDays } from '../utils/dates';
 
 // Booking-style date + guests search. Sends the guest to /rooms with the
 // dates in the URL so prices and the booking form are pre-filled.
-export default function SearchBar({ initial = {}, compact = false }) {
+export default function SearchBar({ initial = {}, compact = false, variant = 'light' }) {
   const navigate = useNavigate();
   const today = todayISO();
   const [checkIn, setCheckIn] = useState(initial.checkIn || '');
@@ -29,7 +29,7 @@ export default function SearchBar({ initial = {}, compact = false }) {
   };
 
   return (
-    <form className={`search${compact ? ' search--compact' : ''}`} onSubmit={submit} role="search" aria-label="Search stays">
+    <form className={`search${compact ? ' search--compact' : ''}${variant === 'glass' ? ' search--glass' : ''}`} onSubmit={submit} role="search" aria-label="Search stays">
       <div className="search__field">
         <label htmlFor={`ci-${compact}`}>Check-in</label>
         <input id={`ci-${compact}`} type="date" min={today} value={checkIn} onChange={(e) => onCheckIn(e.target.value)} />
