@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { getProduct, isNightly, quote, WHATSAPP_NUMBER } from '../data/rooms';
+import { getProduct, isNightly, quote, WHATSAPP_NUMBER, SOCIAL } from '../data/rooms';
 import { todayISO, addDays, nightsBetween, formatDate, formatINR } from '../utils/dates';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -161,8 +161,10 @@ export default function BookingPage() {
     const isRoom = product.group === 'rooms';
     const isDorm = product.group === 'dorms';
     const terms = [
-      { en: 'This is a booking request. The hostel office will reply to you on WhatsApp.', hi: 'यह केवल बुकिंग अनुरोध है। कार्यालय आपको व्हाट्सएप पर उत्तर देगा।' },
-      { en: `Your booking is final only after 50% of the amount (${formatINR(advance)}) is paid online. Until then it is not confirmed.`, hi: `कुल राशि का 50% (${formatINR(advance)}) ऑनलाइन जमा होने के बाद ही आपकी बुकिंग अंतिम मानी जाएगी। तब तक बुकिंग कन्फर्म नहीं है।` },
+      { en: 'This is a booking request only. The hostel office will reply to you on WhatsApp.', hi: 'यह केवल बुकिंग अनुरोध है। हॉस्टल कार्यालय आपको व्हाट्सएप पर उत्तर देगा।' },
+      { en: `The office will send you a payment QR code on WhatsApp. Pay 50% of the total amount (${formatINR(advance)}) and send the payment screenshot to the office.`, hi: `कार्यालय आपको व्हाट्सएप पर भुगतान का QR कोड भेजेगा। कुल राशि का 50% (${formatINR(advance)}) जमा करें और भुगतान का स्क्रीनशॉट कार्यालय को भेजें।` },
+      { en: 'Your booking will be considered confirmed only after this payment is received. Until then it is not confirmed.', hi: 'यह भुगतान प्राप्त होने के बाद ही आपकी बुकिंग मान्य (कन्फर्म) मानी जाएगी। तब तक बुकिंग कन्फर्म नहीं है।' },
+      { en: 'The hostel will give you a booking number. Please tell this booking number at the reception before making the final payment.', hi: 'हॉस्टल आपको एक बुकिंग नंबर देगा। अंतिम भुगतान करने से पहले कृपया यह बुकिंग नंबर रिसेप्शन पर बताएं।' },
       ...(isRoom ? [{ en: 'Maximum 2 persons per room. Children above 5 years pay 50% of the room tariff.', hi: 'प्रत्येक कमरे में अधिकतम 2 व्यक्ति। 5 वर्ष से अधिक आयु के बच्चों के लिए कमरे के टैरिफ का 50% शुल्क लगेगा।' }] : []),
       ...(isDorm ? [{ en: 'Dormitory rate: students ₹200 and others ₹300 per person per night. Full dormitory (20 people): ₹6,000. Any discount for social-media followers is at the office’s discretion.', hi: 'डॉर्मिटरी दर: विद्यार्थी ₹200 और अन्य ₹300 प्रति व्यक्ति प्रति रात। पूरी डॉर्मिटरी (20 व्यक्ति): ₹6,000। सोशल मीडिया फॉलोअर्स के लिए छूट कार्यालय के विवेक पर होगी।' }] : []),
       ...((isRoom || isDorm) ? [{ en: 'Parking is free for hostel guests only.', hi: 'पार्किंग केवल हॉस्टल में ठहरने वाले अतिथियों के लिए निःशुल्क है।' }] : []),
@@ -199,6 +201,17 @@ export default function BookingPage() {
             </ol>
           </section>
 
+          {isDorm && (
+            <section className="panel" style={{ marginBottom: 20, background: 'var(--sky)', borderColor: 'var(--sky-2)' }}>
+              <h2 style={{ font: '700 18px var(--display)', color: 'var(--navy)', marginBottom: 6 }}>Follow us &amp; get a discount / फॉलो करें और छूट पाएं</h2>
+              <p style={{ lineHeight: 1.55 }}>Follow Youth Hostel Agra on social media. Followers may get a discount on dormitory bookings. Ask the office on WhatsApp.</p>
+              <p lang="hi" style={{ color: 'var(--muted)', lineHeight: 1.55, marginTop: 2 }}>सोशल मीडिया पर यूथ हॉस्टल आगरा को फॉलो करें। फॉलोअर्स को डॉर्मिटरी बुकिंग पर छूट मिल सकती है। कार्यालय से व्हाट्सएप पर पूछें।</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
+                {SOCIAL.map((s) => <a key={s.id} className="btn btn-outline" href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
+              </div>
+            </section>
+          )}
+
           <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 16, border: '1px solid var(--line)', borderRadius: 14, background: '#fff', cursor: 'pointer' }}>
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, accentColor: 'var(--navy)', flex: 'none' }} />
             <span><b>I have read and agree to the above terms.</b><br /><span lang="hi" style={{ color: 'var(--muted)' }}>मैंने उपरोक्त शर्तें पढ़ ली हैं और मैं उनसे सहमत हूँ।</span></span>
@@ -206,9 +219,9 @@ export default function BookingPage() {
 
           {formError && <div className="alert" role="alert" style={{ marginTop: 16 }}>{formError}</div>}
           <button type="button" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 18 }} disabled={!agree || loading} onClick={confirmBooking}>
-            {loading ? 'Please wait…' : 'Confirm booking on WhatsApp / व्हाट्सएप पर बुकिंग कन्फर्म करें'}
+            {loading ? 'Please wait…' : 'Confirm booking on WhatsApp'}
           </button>
-          <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 10, textAlign: 'center' }}>The office will reply on WhatsApp with the payment details. / कार्यालय व्हाट्सएप पर भुगतान की जानकारी भेजेगा।</p>
+          <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 10, textAlign: 'center' }}>The office will reply on WhatsApp. / कार्यालय व्हाट्सएप पर उत्तर देगा।</p>
         </div>
       </div>
     );

@@ -31,7 +31,10 @@ export const EMAIL = 'myh.agra@gmail.com';
 export const ADDRESS = 'MG Road, Agra, Uttar Pradesh';
 export const SOCIAL = [
   { id: 'instagram', label: 'Instagram', handle: '@youthhostelagra', href: 'https://www.instagram.com/youthhostelagra' },
-  // Add these when the links are ready: { id: 'facebook', label: 'Facebook', href: '' }, twitter, youtube
+  { id: 'facebook', label: 'Facebook', handle: 'Youth Hostel Agra', href: 'https://www.facebook.com/share/1DPjrv7UDn/' },
+  { id: 'twitter', label: 'X (Twitter)', handle: '@Agrayouthhostel', href: 'https://x.com/Agrayouthhostel' },
+  { id: 'threads', label: 'Threads', handle: '@youthhostelagra', href: 'https://www.threads.com/@youthhostelagra' },
+  { id: 'youtube', label: 'YouTube', handle: '@youthhostelagra', href: 'https://youtube.com/@youthhostelagra' },
 ];
 
 // ---------- bookable products ----------
