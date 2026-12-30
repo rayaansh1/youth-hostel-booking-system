@@ -76,7 +76,7 @@ export default function BookingConfirmPage() {
               <p>Scan at check-in counter</p>
             </div>
           </div>
-          <div class="footer">MG Road, Agra, Uttar Pradesh | +91 9368054835 | myh.agra@gmail.com</div>
+          <div class="footer">MG Road, Agra, Uttar Pradesh | +91 9368054835, +91 8171284536 | myh.agra@gmail.com</div>
         </div>
         <script>window.onload = () => { window.print(); }</script>
       </body></html>
@@ -90,7 +90,7 @@ export default function BookingConfirmPage() {
         <div style={{ textAlign:'center', marginBottom:40 }}>
           <div style={{ width:80, height:80, borderRadius:'50%', background:'var(--navy)', color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 20px', fontSize:36 }}>✓</div>
           <h1 style={{ fontFamily:'var(--display)', fontSize:'2rem', color:'var(--navy)', marginBottom:8 }}>Request received</h1>
-          <p style={{ color:'var(--muted)', fontSize:15 }}>Your booking request is in. The hostel will confirm it on WhatsApp or phone. Send the details below on WhatsApp to get a faster reply.</p>
+          <p style={{ color:'var(--muted)', fontSize:15 }}>Your booking request is in. The office will reply on WhatsApp. Your booking is final only after 50% advance is paid online. Send the details below on WhatsApp to get a faster reply.</p>
         </div>
 
         <div style={{ background:'#fff', border:'1px solid var(--line)', boxShadow:'var(--shadow-2)', borderRadius:12, overflow:'hidden', marginBottom:24 }}>

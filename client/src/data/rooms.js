@@ -21,7 +21,7 @@ import park3 from '../assets/images/parking3.jpeg';
 import corridor from '../assets/images/gallery.jpeg';
 
 // ---------- contact (single place to edit) ----------
-export const WHATSAPP_NUMBER = '919368054835'; // number the WhatsApp buttons use
+export const WHATSAPP_NUMBER = '918171284536'; // number the WhatsApp buttons use
 export const PHONES = [
   { display: '+91 93680 54835', tel: '+919368054835' },
   { display: '+91 81712 84536', tel: '+918171284536' },
