@@ -485,3 +485,17 @@ textarea.input { min-height: 96px; resize: vertical; }
 .facility--new { grid-column: span 2; position: relative; padding-top: 38px; }
 .facility--new .tag { position: absolute; top: 12px; left: 22px; right: auto; }
 @media (max-width: 899px) { .facility--new { grid-column: auto; } }
+
+/* ---------- hero: 3D ring of outside photos ---------- */
+.cine__stage { perspective: 2600px; display: flex; align-items: center; justify-content: center; }
+.ring3d { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; --w: min(290px, 52vw); --h: calc(var(--w) * 1.25); }
+.ring3d__tilt { transform-style: preserve-3d; transition: transform .4s ease-out; width: var(--w); height: var(--h); }
+.ring3d__ring { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: ring3d-spin 36s linear infinite; }
+.ring3d:hover .ring3d__ring { animation-play-state: paused; }
+.ring3d__item { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; backface-visibility: hidden; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc(var(--w) * 0.9)); box-shadow: 0 30px 60px -26px rgba(11, 42, 91, 0.6); background: var(--navy); }
+.ring3d__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ring3d__floor { position: absolute; left: 50%; bottom: 4%; width: 70%; height: 36px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(11, 42, 91, 0.28), rgba(11, 42, 91, 0) 70%); pointer-events: none; }
+@keyframes ring3d-spin { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .ring3d__ring { animation: none; } }
+
+@media (max-width: 899px) { .cine__stage .stage-chip { display: none; } .cine__stage { height: 340px; } }

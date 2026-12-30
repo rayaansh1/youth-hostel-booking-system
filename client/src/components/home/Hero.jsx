@@ -1,4 +1,4 @@
-import React, { Component, Suspense, lazy, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import SearchBar from '../SearchBar';
@@ -11,7 +11,6 @@ import slide3 from '../../assets/images/slide3.jpeg';
 
 import { HERO_EXTRA } from '../../data/photoFolders';
 
-const Scene3D = lazy(() => import('./Scene3D'));
 
 const CHIPS = [
   { icon: '📍', top: 'Agra, Uttar Pradesh', sub: 'MG Road' },
@@ -19,45 +18,29 @@ const CHIPS = [
   { icon: '🔒', top: '24/7 CCTV', sub: 'Safe and secure' },
 ];
 
-// Only run the 3D scene on capable desktop-class devices.
-function can3D() {
-  try {
-    if (typeof window === 'undefined') return false;
-    if (!window.matchMedia('(min-width: 1000px)').matches) return false;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    const nav = window.navigator;
-    if (nav.connection && nav.connection.saveData) return false;
-    if (nav.hardwareConcurrency && nav.hardwareConcurrency < 4) return false;
-    if (nav.deviceMemory && nav.deviceMemory < 4) return false;
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch (e) {
-    return false;
-  }
-}
 
-class StageBoundary extends Component {
-  constructor(p) { super(p); this.state = { failed: false }; }
-  static getDerivedStateFromError() { return { failed: true }; }
-  render() { return this.state.failed ? this.props.fallback : this.props.children; }
-}
-
-function PhotoStack() {
-  const reduce = useReducedMotion();
-  const photos = [...HERO_EXTRA, slide1, slide2, slide3];
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce || photos.length < 2) return undefined;
-    const t = setInterval(() => setI((v) => (v + 1) % photos.length), 5000);
-    return () => clearInterval(t);
-  }, [reduce, photos.length]);
+// A slowly turning 3D ring of outside photos of the hostel (CSS 3D only,
+// so it is light enough for phones and runs on the GPU).
+function PhotoRing() {
+  const photos = [...HERO_EXTRA, slide1, slide2, slide3].slice(0, 5);
+  const n = photos.length;
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({ x: ((e.clientY - r.top) / r.height - 0.5) * -8, y: ((e.clientX - r.left) / r.width - 0.5) * 10 });
+  };
   return (
-    <div className="stage-fallback" aria-hidden="true">
-      {photos.map((src, k) => (
-        <div key={src + k} className="stage-fallback__card" style={{ opacity: k === i ? 1 : 0 }}>
-          <img src={src} alt="" loading={k === 0 ? 'eager' : 'lazy'} decoding="async" />
+    <div className="ring3d" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: 0 })} aria-hidden="true">
+      <div className="ring3d__tilt" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
+        <div className="ring3d__ring" style={{ '--n': n }}>
+          {photos.map((src, i) => (
+            <div key={src + i} className="ring3d__item" style={{ '--i': i }}>
+              <img src={src} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
+      <div className="ring3d__floor" />
     </div>
   );
 }
@@ -80,8 +63,6 @@ function Line({ children, delay = 0, reduce }) {
 
 export default function Hero() {
   const reduce = useReducedMotion();
-  const [use3D, setUse3D] = useState(false);
-  useEffect(() => { setUse3D(can3D()); }, []);
 
   const fade = (delay, y = 20) => ({
     initial: reduce ? false : { opacity: 0, y },
@@ -118,13 +99,7 @@ export default function Hero() {
         </div>
 
         <motion.div className="cine__stage" {...fade(0.4, 30)}>
-          {use3D ? (
-            <StageBoundary fallback={<PhotoStack />}>
-              <Suspense fallback={<PhotoStack />}><Scene3D /></Suspense>
-            </StageBoundary>
-          ) : (
-            <PhotoStack />
-          )}
+          <PhotoRing />
           {CHIPS.map((c) => (
             <div key={c.top} className="stage-chip" aria-hidden="true">
               <span style={{ fontSize: 20 }}>{c.icon}</span>

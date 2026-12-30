@@ -11,3 +11,9 @@ export function extraPhotos(id) {
   const prefix = `./${id}/`;
   return sorted(roomCtx.keys().filter((k) => k.startsWith(prefix))).map((k) => roomCtx(k));
 }
+
+// Photos in the folder replace the built-in defaults; with none, the defaults stay.
+export function withPhotos(defaults, id) {
+  const extra = extraPhotos(id);
+  return extra.length ? extra : defaults;
+}

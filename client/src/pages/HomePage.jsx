@@ -8,6 +8,7 @@ import Aurora from '../components/motion/Aurora';
 import Reveal from '../components/motion/Reveal';
 import Counter from '../components/motion/Counter';
 import Magnetic from '../components/motion/Magnetic';
+import { withPhotos } from '../data/photoFolders';
 import { PRODUCTS, RESOURCE_CENTRE, PARKING, WHATSAPP_NUMBER, PHONES, EMAIL, ADDRESS, SOCIAL } from '../data/rooms';
 
 import exploreTajMahal from '../assets/images/explore_taj_mahal.jpeg';
@@ -21,7 +22,7 @@ import officeImg from '../assets/images/office.jpeg';
 import desk1 from '../assets/images/reception1.jpeg';
 import desk2 from '../assets/images/reception2.jpeg';
 
-const DESK_PHOTOS = [desk1, desk2];
+const DESK_PHOTOS = withPhotos([desk1, desk2], 'reception');
 const DESK_STAFF = ['B.S. Raghubanshi', 'K.K. Tiwari'];
 import receptionImg from '../assets/images/reception1.jpeg';
 
