@@ -27,7 +27,7 @@ export default function Footer() {
               <li><Link to="/">Home</Link></li>
               <li><Link to="/rooms">Rooms &amp; Spaces</Link></li>
               <li><Link to="/explore">Explore Agra</Link></li>
-              <li><Link to="/youth-office">Youth Office</Link></li>
+              <li><Link to="/office">Office</Link></li>
               <li><Link to="/gallery">Gallery</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>

@@ -10,10 +10,10 @@ export default function Reveal({ children, delay = 0, y = 32, as = 'div', classN
     <Comp
       className={className}
       style={style}
-      initial={{ opacity: 0, y, filter: 'blur(10px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y: Math.min(y, 28), rotateX: 10, transformPerspective: 1000 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, amount }}
-      transition={{ duration: 0.9, delay, ease: [0.2, 0.7, 0.2, 1] }}
+      transition={{ duration: 0.5, delay, ease: [0.2, 0.7, 0.2, 1] }}
     >
       {children}
     </Comp>

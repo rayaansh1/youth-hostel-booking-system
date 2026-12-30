@@ -150,9 +150,9 @@ export default function Scene3D() {
     <div ref={wrap} style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
       <Canvas
         shadows
-        dpr={[1, 1.6]}
+        dpr={[1, 1.25]}
         frameloop={visible ? 'always' : 'never'}
-        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+        gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
         camera={{ position: [7.6, 5.2, 9.2], fov: 32, near: 0.1, far: 60 }}
         onCreated={({ camera }) => camera.lookAt(0, 1.0, 0)}
       >
@@ -161,7 +161,7 @@ export default function Scene3D() {
           position={[5, 9, 6]}
           intensity={1.5}
           castShadow
-          shadow-mapSize={[1024, 1024]}
+          shadow-mapSize={[512, 512]}
           shadow-camera-left={-6}
           shadow-camera-right={6}
           shadow-camera-top={6}

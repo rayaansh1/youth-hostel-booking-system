@@ -1,87 +1,74 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import Reveal from '../motion/Reveal';
 
-// Scroll-driven gallery: on desktop the section "pins" and your vertical
-// scroll slides the cards sideways. On phones (or reduced motion) it is a
-// normal swipeable row.
-function useDesktop() {
-  const q = '(min-width: 900px)';
-  const [on, setOn] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
-  useEffect(() => {
-    const m = window.matchMedia(q);
-    const h = () => setOn(m.matches);
-    m.addEventListener('change', h);
-    return () => m.removeEventListener('change', h);
-  }, []);
-  return on;
-}
-
-function Card({ place, index }) {
-  return (
-    <Link to={`/explore/${place.id}`} className="xcard">
-      <img src={place.img} alt={place.name} loading="lazy" />
-      <span className="xcard__shade" />
-      <span className="xcard__num">{String(index + 1).padStart(2, '0')}</span>
-      <span className="badge xcard__dist">{place.dist}</span>
-      <span className="xcard__info">
-        <b>{place.name}</b>
-        <small>{place.desc}</small>
-        <em>Explore →</em>
-      </span>
-    </Link>
-  );
-}
-
+// 3D "coverflow" rail. Scrolling is native (smooth on every device). Cards
+// swing in 3D as they pass the centre using CSS scroll-driven animation, which
+// runs on the GPU. Browsers without it still get the tilted 3D look.
 export default function ExploreScroll({ places }) {
-  const reduce = useReducedMotion();
-  const desktop = useDesktop();
-  const pinned = desktop && !reduce;
-
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const [dist, setDist] = useState(0);
-
-  useLayoutEffect(() => {
-    if (!pinned) return undefined;
-    const measure = () => {
-      const t = trackRef.current;
-      if (t) setDist(Math.max(0, t.scrollWidth - window.innerWidth));
+  const rail = useRef(null);
+  // Swing each card in 3D as it passes the centre of the rail. One handler,
+  // throttled to one run per frame, writing transforms only (no layout work).
+  useEffect(() => {
+    const el = rail.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const box = el.getBoundingClientRect();
+      const mid = box.left + box.width / 2;
+      const cards = el.querySelectorAll('.x3__card');
+      const reads = Array.from(cards, (c) => { const r = c.parentNode.getBoundingClientRect(); return (r.left + r.width / 2 - mid) / r.width; });
+      cards.forEach((c, i) => {
+        const d = Math.max(-1.6, Math.min(1.6, reads[i]));
+        const a = Math.min(Math.abs(d), 1.2);
+        c.style.transform = `rotateY(${(-d * 24).toFixed(1)}deg) scale(${(1 - a * 0.1).toFixed(3)})`;
+        c.style.opacity = (1 - Math.min(a, 1) * 0.3).toFixed(2);
+      });
     };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (trackRef.current) ro.observe(trackRef.current);
-    window.addEventListener('resize', measure);
-    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
-  }, [pinned, places.length]);
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    apply();
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { el.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, [places.length]);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
-  const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
+  const go = (dir) => {
+    const el = rail.current;
+    if (el) el.scrollBy({ left: dir * Math.min(420, el.clientWidth * 0.8), behavior: 'smooth' });
+  };
   return (
-    <section
-      id="explore"
-      ref={sectionRef}
-      className={`xscroll${pinned ? ' is-pinned' : ''}`}
-      style={pinned ? { height: `calc(${dist}px + 100vh)` } : undefined}
-    >
-      <div className="xscroll__stick">
-        <div className="container xscroll__head">
-          <span className="eyebrow">Nearby attractions</span>
-          <h2 className="title">Explore <em>Agra</em></h2>
-          <p className="lead">The Taj Mahal and the city's best-loved landmarks are a short ride from your bed. {pinned ? 'Keep scrolling →' : 'Swipe →'}</p>
+    <section className="section xs3d" id="explore">
+      <div className="container">
+        <Reveal className="section-head">
+          <span className="eyebrow">Explore Agra</span>
+          <h2 className="title">Places to visit <em>nearby</em></h2>
+          <p className="lead">Swipe or use the arrows to explore historic landmarks close to the hostel.</p>
+        </Reveal>
+      </div>
+      <div className="xs3d__stage">
+        <div className="xs3d__rail" ref={rail} tabIndex={0} aria-label="Nearby places">
+          {places.map((p, i) => (
+            <Link key={p.id} to={`/explore/${p.id}`} className="x3">
+              <div className="x3__card">
+                <img src={p.img} alt={p.name} loading="lazy" decoding="async" width="560" height="720" />
+                <span className="x3__shade" />
+                <span className="x3__num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="badge x3__dist">{p.dist}</span>
+                <span className="x3__info">
+                  <b>{p.name}</b>
+                  <small>{p.desc}</small>
+                  <em>Explore &rarr;</em>
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
-        {pinned ? (
-          <motion.div className="xscroll__track" ref={trackRef} style={{ x }}>
-            {places.map((p, i) => <Card key={p.id} place={p} index={i} />)}
-          </motion.div>
-        ) : (
-          <div className="xscroll__swipe">
-            {places.map((p, i) => <Card key={p.id} place={p} index={i} />)}
-          </div>
-        )}
-        {pinned && <div className="xscroll__progress"><motion.span style={{ scaleX: bar }} /></div>}
+        <div className="xs3d__nav container">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous">&larr;</button>
+          <button type="button" onClick={() => go(1)} aria-label="Next">&rarr;</button>
+          <Link to="/explore" className="btn btn-outline">See all places</Link>
+        </div>
       </div>
     </section>
   );

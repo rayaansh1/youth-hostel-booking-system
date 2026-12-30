@@ -9,6 +9,8 @@ import slide1 from '../../assets/images/slide1.jpeg';
 import slide2 from '../../assets/images/slide2.jpeg';
 import slide3 from '../../assets/images/slide3.jpeg';
 
+import { HERO_EXTRA } from '../../data/photoFolders';
+
 const Scene3D = lazy(() => import('./Scene3D'));
 
 const CHIPS = [
@@ -41,10 +43,20 @@ class StageBoundary extends Component {
 }
 
 function PhotoStack() {
+  const reduce = useReducedMotion();
+  const photos = [...HERO_EXTRA, slide1, slide2, slide3];
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce || photos.length < 2) return undefined;
+    const t = setInterval(() => setI((v) => (v + 1) % photos.length), 5000);
+    return () => clearInterval(t);
+  }, [reduce, photos.length]);
   return (
     <div className="stage-fallback" aria-hidden="true">
-      {[slide1, slide2, slide3].map((src, i) => (
-        <div key={i} className="stage-fallback__card"><img src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} /></div>
+      {photos.map((src, k) => (
+        <div key={src + k} className="stage-fallback__card" style={{ opacity: k === i ? 1 : 0 }}>
+          <img src={src} alt="" loading={k === 0 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
       ))}
     </div>
   );
@@ -101,7 +113,7 @@ export default function Hero() {
 
           <motion.div className="cine__actions" {...fade(0.75)}>
             <Magnetic><Link to="/rooms" className="btn btn-primary btn-lg">Book your stay</Link></Magnetic>
-            <Magnetic><a href="#host" className="btn btn-outline btn-lg">Meet the Youth Officer</a></Magnetic>
+            <Magnetic><a href="#host" className="btn btn-outline btn-lg">Our Office</a></Magnetic>
           </motion.div>
         </div>
 

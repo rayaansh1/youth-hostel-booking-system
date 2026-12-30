@@ -6,7 +6,6 @@ import RoomCard from '../components/RoomCard';
 import PhotoCarousel from '../components/PhotoCarousel';
 import Aurora from '../components/motion/Aurora';
 import Reveal from '../components/motion/Reveal';
-import Marquee from '../components/motion/Marquee';
 import Counter from '../components/motion/Counter';
 import Magnetic from '../components/motion/Magnetic';
 import { PRODUCTS, RESOURCE_CENTRE, PARKING, WHATSAPP_NUMBER, PHONES, EMAIL, ADDRESS, SOCIAL } from '../data/rooms';
@@ -36,7 +35,6 @@ const EXPLORE = [
   { id: 'fatehpur-sikri', name: 'Fatehpur Sikri', dist: '40 km', desc: 'The abandoned Mughal capital, a UNESCO site', img: exploreFatehpur },
 ];
 
-const TICKER = EXPLORE.map((p) => ({ label: p.name, note: p.dist }));
 
 const STEPS = [
   { n: '01', title: 'Pick your dates', text: 'Choose check-in, check-out and guests, then see live prices for every room.' },
@@ -64,7 +62,7 @@ const FACILITIES = [
   { icon: '🍽️', t: 'Dining area', s: 'Group dining, 15 to 100 people' },
   { icon: '🎤', t: 'Conference hall', s: 'AC, sound system, projector-ready' },
   { icon: '🛋️', t: 'Mini lobby', s: 'For up to 35 people' },
-  { icon: '🛎️', t: 'Reception desk', s: 'Open 24 hours' },
+  { icon: '🛎️', t: 'Reception', s: 'Open 24 hours' },
   { icon: '🚿', t: 'Hot water', s: 'In selected rooms' },
 ];
 
@@ -116,8 +114,6 @@ export default function HomePage() {
     <div className="v2 v3">
       <Hero />
 
-      <div className="ticker" aria-label="Nearby landmarks"><Marquee items={TICKER} /></div>
-
       {/* OFFICE TEASER + FRIENDLY DESK */}
       <section className="section host" id="host">
         <div className="container">
@@ -128,8 +124,8 @@ export default function HomePage() {
             <div className="feature__body">
               <span className="badge" style={{ alignSelf: 'flex-start', position: 'static' }}>Since 26 August 2023</span>
               <h3>Dr. Shravan Kumar Sehgal</h3>
-              <p><b>District Youth Officer, Agra</b> and In-charge, Youth Hostel Agra. He works actively for the empowerment of the youth and for the country.</p>
-              <Link to="/youth-office" className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>Visit the Youth Office</Link>
+              <p><b>District Youth Officer, Agra</b>, and In-charge of Youth Hostel Agra. Leading initiatives for the empowerment of youth and in service to the nation.</p>
+              <Link to="/office" className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>About the Office</Link>
             </div>
           </Reveal>
         </div>
@@ -141,13 +137,13 @@ export default function HomePage() {
             <div className="feature__media"><PhotoCarousel photos={DESK_PHOTOS} alt="Reception desk at Youth Hostel Agra" /></div>
             <div className="feature__body">
               <span className="badge" style={{ alignSelf: 'flex-start', position: 'static' }}>Open 24 hours</span>
-              <h3>Our friendly reception desk</h3>
-              <p>Our receptionists welcome you, help with check-in and check-out, and answer your questions about rooms, rates and Agra.</p>
+              <h3>Reception</h3>
+              <p>Our reception team assists guests with check-in, check-out and enquiries about rooms, tariff and travel in Agra.</p>
               <ul className="check-list" style={{ margin: '4px 0 8px' }}>
                 {DESK_STAFF.map((n) => <li key={n}><span aria-hidden="true">🛎️</span>{n}, Receptionist</li>)}
               </ul>
               <div className="host__cta">
-                <a className="btn btn-wa" href={WA} target="_blank" rel="noreferrer">💬 WhatsApp the desk</a>
+                <a className="btn btn-wa" href={WA} target="_blank" rel="noreferrer">💬 WhatsApp reception</a>
                 {PHONES.map((p) => <a key={p.tel} className="btn btn-outline" href={`tel:${p.tel}`}>📞 {p.display}</a>)}
               </div>
             </div>

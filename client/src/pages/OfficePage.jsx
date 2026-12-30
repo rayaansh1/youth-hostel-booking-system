@@ -6,20 +6,20 @@ import { WHATSAPP_NUMBER, PHONES } from '../data/rooms';
 import officeImg from '../assets/images/office.jpeg';
 
 const ROLE = [
-  { icon: '🎯', t: 'Youth empowerment', s: 'Takes the lead in programmes that help young people learn, grow and take part in nation-building.' },
-  { icon: '🏛️', t: 'Government for youth', s: 'The District Youth Officer is the Ministry of Youth Affairs & Sports’ officer for youth matters in Agra district.' },
-  { icon: '🏨', t: 'Youth Hostel Agra', s: 'The same officer is the in-charge of Youth Hostel Agra, so every stay is looked after by the office directly.' },
-  { icon: '🇮🇳', t: 'Service to the country', s: 'Works actively for the youth of Agra and for the country, with the aim of giving every young person a chance.' },
+  { icon: '🎯', t: 'Youth empowerment', s: 'Leads initiatives that help young people build skills, confidence and a spirit of service.' },
+  { icon: '🏛️', t: 'Government representation', s: 'Represents the Ministry of Youth Affairs & Sports for youth matters in Agra district.' },
+  { icon: '🏨', t: 'Youth Hostel Agra', s: 'As in-charge of the hostel, oversees its operations and the quality of every guest’s stay.' },
+  { icon: '🇮🇳', t: 'Service to the nation', s: 'Works actively for the youth of Agra and for the country, so that every young person has an opportunity to grow.' },
 ];
 
-export default function YouthOfficePage() {
+export default function OfficePage() {
   return (
     <div className="v2">
       <header className="page-head">
         <div className="container">
           <span className="eyebrow">Ministry of Youth Affairs &amp; Sports</span>
           <h1>Office of the District Youth Officer, Agra</h1>
-          <p className="lead" style={{ maxWidth: 640 }}>The government office that serves the youth of Agra district and runs Youth Hostel Agra.</p>
+          <p className="lead" style={{ maxWidth: 640 }}>The government office serving the youth of Agra district and administering Youth Hostel Agra.</p>
         </div>
       </header>
 
@@ -41,10 +41,13 @@ export default function YouthOfficePage() {
             <span className="eyebrow">In office since 26 August 2023</span>
             <h2 className="title">Working for the <em>youth</em> of Agra</h2>
             <p className="prose" style={{ marginTop: 16 }}>
-              Dr. Shravan Kumar Sehgal took charge as District Youth Officer, Agra, on <b>26 August 2023</b>. Since then he has been taking the initiative to empower young people, and he is actively engaged in the cause of the youth and of the country.
+              Dr. Shravan Kumar Sehgal assumed charge as District Youth Officer, Agra, on <b>26 August 2023</b>. Since taking office, he has led initiatives to empower young people and remains actively engaged in youth development and in service to the nation.
             </p>
             <p className="prose" style={{ marginTop: 14 }}>
-              He is also the in-charge of Youth Hostel Agra. This means the hostel is run under his direct guidance, with a focus on safe, affordable and welcoming stays for students and young travellers.
+              He is also the in-charge of Youth Hostel Agra, where he oversees day-to-day operations with a focus on safe, affordable and welcoming accommodation for students and young travellers.
+            </p>
+            <p className="prose" style={{ marginTop: 14 }}>
+              Students, youth groups and institutions are welcome to contact the office for guidance and for use of the hostel&rsquo;s facilities.
             </p>
             <div className="host__cta" style={{ marginTop: 26 }}>
               <a className="btn btn-wa" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">💬 WhatsApp the office</a>

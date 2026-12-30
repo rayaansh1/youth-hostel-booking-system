@@ -1,3 +1,4 @@
+import { extraPhotos } from './photoFolders';
 import deluxImg from '../assets/images/delux_room.jpeg';
 import acImg from '../assets/images/ac_room.jpeg';
 import nonAcImg from '../assets/images/non-ac_room.jpeg';
@@ -39,7 +40,7 @@ export const SOCIAL = [
 export const PRODUCTS = [
   {
     id: 'delux', group: 'rooms', kind: 'stay', pricing: 'room', name: 'Delux Room', tag: 'Premium',
-    photos: [deluxImg],
+    photos: [deluxImg, ...extraPhotos('delux')],
     desc: 'Air-conditioned room with a double bed, designer interior and attached bathroom.',
     facts: ['Rooms R4, R2, R5', 'Max 2 people'],
     amenities: ['Air Conditioning', 'Double Bed', 'WiFi', 'Attached Bathroom', 'Geyser', 'Wardrobe'],
@@ -48,7 +49,7 @@ export const PRODUCTS = [
   },
   {
     id: 'ac', group: 'rooms', kind: 'stay', pricing: 'room', name: 'AC Room', tag: 'Great value',
-    photos: [acImg],
+    photos: [acImg, ...extraPhotos('ac')],
     desc: 'Comfortable air-conditioned room with a double bed and attached bathroom.',
     facts: ['Rooms R1, R3', 'Max 2 people'],
     amenities: ['Air Conditioning', 'Double Bed', 'WiFi', 'Attached Bathroom'],
@@ -57,7 +58,7 @@ export const PRODUCTS = [
   },
   {
     id: 'non-ac', group: 'rooms', kind: 'stay', pricing: 'room', name: 'Non-AC Room', tag: 'Budget',
-    photos: [nonAcImg],
+    photos: [nonAcImg, ...extraPhotos('non-ac')],
     desc: 'Well-ventilated room with a double bed, ideal for a budget stay.',
     facts: ['Rooms R6, R7', 'Max 2 people'],
     amenities: ['Ceiling Fan', 'Double Bed', 'WiFi', 'Shared Bathroom'],
@@ -66,7 +67,7 @@ export const PRODUCTS = [
   },
   {
     id: 'dormitory', group: 'dorms', kind: 'stay', pricing: 'person', name: 'Dormitories', tag: 'Student rate',
-    photos: [dorm1, dorm2, dorm3],
+    photos: [dorm1, dorm2, dorm3, ...extraPhotos('dormitory')],
     desc: 'Six dormitories (D1 to D6) with shared beds. Students pay a fixed ₹200, with a valid ID.',
     facts: ['Dormitories D1 to D6', 'Price per person'],
     amenities: ['Ceiling Fan', 'Shared Beds', 'WiFi', 'Shared Bathroom', 'Locker'],
@@ -80,7 +81,7 @@ export const PRODUCTS = [
   },
   {
     id: 'lounge', group: 'spaces', kind: 'venue', pricing: 'slot', name: 'Mini Lobby', tag: 'Small groups',
-    photos: [lobby1, lobby2],
+    photos: [lobby1, lobby2, ...extraPhotos('lounge')],
     desc: 'For small gatherings, meetings and group activities. Seats up to 35 people.',
     facts: ['Up to 35 people', '3 hours'],
     amenities: ['Seating for 35', 'Reception side', 'AC (optional)', 'Sound system (optional)'],
@@ -93,7 +94,7 @@ export const PRODUCTS = [
   },
   {
     id: 'conference', group: 'spaces', kind: 'venue', pricing: 'slot', name: 'Conference Hall', tag: 'Events',
-    photos: [conf1, conf2, conf3],
+    photos: [conf1, conf2, conf3, ...extraPhotos('conference')],
     desc: 'Fully equipped hall for meetings, seminars and workshops, with AC, Wi-Fi and a sound system.',
     facts: ['AC', 'Wi-Fi', 'Sound system'],
     amenities: ['Air Conditioning', 'Wi-Fi', 'Sound System', 'Stage'],
@@ -106,7 +107,7 @@ export const PRODUCTS = [
   },
   {
     id: 'dining', group: 'spaces', kind: 'dining', pricing: 'hourly', name: 'Dining Area', tag: 'Group dining',
-    photos: [dine1, dine2, dine3],
+    photos: [dine1, dine2, dine3, ...extraPhotos('dining')],
     desc: 'A dedicated dining space for group gatherings. Groups of 15 to 20 minimum, up to 100 people.',
     facts: ['15 to 100 people', 'Per hour'],
     amenities: ['Hygienic', 'Large Capacity', 'Dining Tables', 'Self Service'],
@@ -119,7 +120,7 @@ export const PRODUCTS = [
 export const RESOURCE_CENTRE = {
   name: 'Resource Centre',
   tag: 'Students only',
-  photos: [study1, study2],
+  photos: [study1, study2, ...extraPhotos('resource-centre')],
   desc: 'A space that encourages learning, creativity, physical activity and overall youth development. Exclusively for students.',
   groups: [
     { icon: '♟️', title: 'Indoor games', text: 'Carrom and chess' },
@@ -135,7 +136,7 @@ export const RESOURCE_CENTRE = {
 export const PARKING = {
   name: 'Parking',
   tag: 'Guests only',
-  photos: [park1, park2, park3],
+  photos: [park1, park2, park3, ...extraPhotos('parking')],
   desc: 'Parking is included with every hostel guest booking. It is reserved for registered hostel guests and is not available to outsiders or non-guests.',
 };
 

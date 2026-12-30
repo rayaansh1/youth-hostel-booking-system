@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 const LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Youth Office', to: '/youth-office' },
+  { label: 'Office', to: '/office' },
   { label: 'Rooms & Spaces', to: '/rooms' },
   { label: 'Explore Agra', to: '/explore' },
   { label: 'Gallery', to: '/gallery' },
