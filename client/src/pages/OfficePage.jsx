@@ -7,9 +7,11 @@ import officeImg from '../assets/images/office.jpeg';
 
 const ROLE = [
   { icon: '🎯', t: 'Youth empowerment', s: 'Leads initiatives that help young people build skills, confidence and a spirit of service.' },
+  { icon: '🏅', t: 'Sports and fitness', s: 'Encourages young people to take part in sport, yoga and an active, healthy lifestyle.' },
+  { icon: '🎓', t: 'Learning and leadership', s: 'Supports students and youth groups with guidance, a resource centre and spaces for learning.' },
+  { icon: '🤝', t: 'Community and nation-building', s: 'Works actively for the youth of Agra and for the country, so that every young person has an opportunity to grow.' },
   { icon: '🏛️', t: 'Government representation', s: 'Represents the Ministry of Youth Affairs & Sports for youth matters in Agra district.' },
   { icon: '🏨', t: 'Youth Hostel Agra', s: 'As in-charge of the hostel, oversees its operations and the quality of every guest’s stay.' },
-  { icon: '🇮🇳', t: 'Service to the nation', s: 'Works actively for the youth of Agra and for the country, so that every young person has an opportunity to grow.' },
 ];
 
 export default function OfficePage() {
@@ -44,7 +46,10 @@ export default function OfficePage() {
               Dr. Shravan Kumar Sehgal assumed charge as District Youth Officer, Agra, on <b>26 August 2023</b>. Since taking office, he has led initiatives to empower young people and remains actively engaged in youth development and in service to the nation.
             </p>
             <p className="prose" style={{ marginTop: 14 }}>
-              He is also the in-charge of Youth Hostel Agra, where he oversees day-to-day operations with a focus on safe, affordable and welcoming accommodation for students and young travellers.
+              His work centres on giving the youth of Agra the platform, guidance and facilities they need to learn, take part and lead, whether through sport, skills, community service or simply a safe place to stay while they travel and study.
+            </p>
+            <p className="prose" style={{ marginTop: 14 }}>
+              He is also the in-charge of Youth Hostel Agra, where he oversees day-to-day operations with a focus on safe, affordable and welcoming accommodation for students and young travellers. Under his charge the hostel offers student dormitory beds from just ₹200 a night, a Resource Centre for students, and halls for youth gatherings and events.
             </p>
             <p className="prose" style={{ marginTop: 14 }}>
               Students, youth groups and institutions are welcome to contact the office for guidance and for use of the hostel&rsquo;s facilities.
@@ -60,8 +65,8 @@ export default function OfficePage() {
       <section className="section section--alt">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">The role</span>
-            <h2 className="title">What the <em>District Youth Officer</em> does</h2>
+            <span className="eyebrow">Contribution to youth</span>
+            <h2 className="title">Focus of the <em>office</em></h2>
           </Reveal>
           <div className="facility-grid">
             {ROLE.map((r, i) => (

@@ -142,17 +142,17 @@ img { max-width: 100%; }
 /* ---------- hero ---------- */
 .cine { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: visible; z-index: 2; background: linear-gradient(180deg, #EEF4FD 0%, #FFFFFF 78%); }
 .cine__grid-bg { position: absolute; inset: 0; background-image: radial-gradient(rgba(11, 42, 91, 0.10) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%); }
-.cine__inner { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: 1.02fr 1fr; gap: 24px; align-items: center; padding-top: calc(var(--nav-h) + 24px); padding-bottom: 24px; }
-.cine__copy { max-width: 640px; }
+.cine__inner { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding-top: calc(var(--nav-h) + 24px); padding-bottom: 24px; }
+.cine__copy { max-width: 640px; position: relative; z-index: 6; }
 .ministry { display: inline-flex; flex-direction: column; gap: 4px; padding: 16px 26px 16px 22px; background: #fff; border: 1px solid var(--sky-2); border-left: 5px solid var(--navy); border-radius: 14px; box-shadow: var(--shadow-2); }
 .ministry b { font: 800 clamp(1.05rem, 2.2vw, 1.45rem) var(--display); color: var(--navy); letter-spacing: -0.01em; line-height: 1.2; }
 .ministry span { font-size: clamp(13px, 1.6vw, 15px); color: var(--muted); }
-.cine__title { font: 800 clamp(2.8rem, 6.6vw, 5.6rem)/1.02 var(--display); letter-spacing: -0.035em; color: var(--navy); margin: 26px 0 18px; }
+.cine__title { font: 800 clamp(2.6rem, 5.4vw, 4.9rem)/1.04 var(--display); letter-spacing: -0.035em; color: var(--navy); margin: 26px 0 18px; }
 .mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .mask__in { display: block; transform-origin: left bottom; }
 .cine__sub { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 540px; line-height: 1.7; }
 .cine__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.cine__stage { position: relative; height: min(62vh, 560px); min-height: 380px; }
+.cine__stage { position: relative; height: min(72vh, 640px); min-height: 420px; }
 .cine__stage canvas { border-radius: 24px; }
 .stage-fallback { position: relative; height: 100%; border-radius: 32px 32px 32px 120px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(11, 42, 91, 0.5); background: var(--sky); }
 .stage-fallback::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 26, 58, 0) 55%, rgba(6, 26, 58, 0.45)); pointer-events: none; }
@@ -486,16 +486,30 @@ textarea.input { min-height: 96px; resize: vertical; }
 .facility--new .tag { position: absolute; top: 12px; left: 22px; right: auto; }
 @media (max-width: 899px) { .facility--new { grid-column: auto; } }
 
-/* ---------- hero: 3D ring of outside photos ---------- */
-.cine__stage { perspective: 2600px; display: flex; align-items: center; justify-content: center; }
-.ring3d { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; --w: min(290px, 52vw); --h: calc(var(--w) * 1.25); }
-.ring3d__tilt { transform-style: preserve-3d; transition: transform .4s ease-out; width: var(--w); height: var(--h); }
-.ring3d__ring { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: ring3d-spin 36s linear infinite; }
-.ring3d:hover .ring3d__ring { animation-play-state: paused; }
-.ring3d__item { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; backface-visibility: hidden; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc(var(--w) * 0.9)); box-shadow: 0 30px 60px -26px rgba(11, 42, 91, 0.6); background: var(--navy); }
-.ring3d__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ring3d__floor { position: absolute; left: 50%; bottom: 4%; width: 70%; height: 36px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(11, 42, 91, 0.28), rgba(11, 42, 91, 0) 70%); pointer-events: none; }
-@keyframes ring3d-spin { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
-@media (prefers-reduced-motion: reduce) { .ring3d__ring { animation: none; } }
 
-@media (max-width: 899px) { .cine__stage .stage-chip { display: none; } .cine__stage { height: 340px; } }
+/* ---------- hero: large 3D photo deck ---------- */
+.cine__stage { perspective: 1800px; }
+.deck3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.deck3d__card { position: absolute; top: 50%; left: 50%; width: min(400px, 74vw); aspect-ratio: 4 / 5; max-height: 100%; margin: 0; padding: 0; border: 0; border-radius: 26px; overflow: hidden; cursor: pointer; background: var(--navy);
+  transform: translate(-50%, -50%) translateX(var(--x, 0)) translateZ(var(--z, 0)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); opacity: var(--o, 0);
+  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.22, 1), opacity 0.6s ease; box-shadow: 0 50px 90px -34px rgba(6, 26, 58, 0.65), 0 10px 24px rgba(6, 26, 58, 0.18); will-change: transform; backface-visibility: hidden; }
+.deck3d__card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.deck3d__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 40%); pointer-events: none; }
+.deck3d__card[data-d='0'] { --x: 0%; --z: 0px; --ry: 0deg; --s: 1; --o: 1; z-index: 5; cursor: default; }
+.deck3d__card[data-d='-1'] { --x: -50%; --z: -220px; --ry: 34deg; --s: 0.88; --o: 0.95; z-index: 4; }
+.deck3d__card[data-d='1']  { --x: 50%;  --z: -220px; --ry: -34deg; --s: 0.88; --o: 0.95; z-index: 4; }
+.deck3d__card[data-d='-2'] { --x: -78%; --z: -420px; --ry: 44deg; --s: 0.76; --o: 0.55; z-index: 3; }
+.deck3d__card[data-d='2']  { --x: 78%;  --z: -420px; --ry: -44deg; --s: 0.76; --o: 0.55; z-index: 3; }
+.deck3d__card[data-d='x'] { --o: 0; pointer-events: none; }
+.deck3d__dots { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 6; }
+.deck3d__dots span { width: 8px; height: 8px; border-radius: 99px; background: rgba(11, 42, 91, 0.25); transition: all .4s; }
+.deck3d__dots span.is-on { width: 26px; background: var(--navy); }
+@media (max-width: 899px) {
+  .cine__stage { height: 400px; min-height: 0; }
+  .deck3d__card { width: min(300px, 68vw); }
+  .deck3d__card[data-d='-1'] { --x: -52%; --z: -160px; --ry: 30deg; }
+  .deck3d__card[data-d='1']  { --x: 52%;  --z: -160px; --ry: -30deg; }
+  .deck3d__card[data-d='-2'], .deck3d__card[data-d='2'] { --o: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .deck3d__card { transition: none; } }
+.cine__stage .stage-chip { display: none; }

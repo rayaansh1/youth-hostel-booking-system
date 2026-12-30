@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import SearchBar from '../SearchBar';
@@ -19,28 +19,41 @@ const CHIPS = [
 ];
 
 
-// A slowly turning 3D ring of outside photos of the hostel (CSS 3D only,
-// so it is light enough for phones and runs on the GPU).
-function PhotoRing() {
+// Large 3D photo deck: the front photo faces you, the others sit behind it at
+// an angle and swing forward in turn. Transform and opacity only, so it stays smooth.
+function PhotoDeck() {
+  const reduce = useReducedMotion();
   const photos = [...HERO_EXTRA, slide1, slide2, slide3].slice(0, 5);
   const n = photos.length;
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setTilt({ x: ((e.clientY - r.top) / r.height - 0.5) * -8, y: ((e.clientX - r.left) / r.width - 0.5) * 10 });
-  };
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (reduce || paused || n < 2) return undefined;
+    const t = setInterval(() => setActive((v) => (v + 1) % n), 4200);
+    return () => clearInterval(t);
+  }, [reduce, paused, n]);
+  const half = Math.floor(n / 2);
   return (
-    <div className="ring3d" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: 0 })} aria-hidden="true">
-      <div className="ring3d__tilt" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
-        <div className="ring3d__ring" style={{ '--n': n }}>
-          {photos.map((src, i) => (
-            <div key={src + i} className="ring3d__item" style={{ '--i': i }}>
-              <img src={src} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-            </div>
-          ))}
-        </div>
+    <div className="deck3d" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {photos.map((src, i) => {
+        const d = ((i - active + n + half) % n) - half;
+        return (
+          <button
+            type="button"
+            key={src + i}
+            className="deck3d__card"
+            data-d={Math.abs(d) > 2 ? 'x' : d}
+            onClick={() => setActive(i)}
+            aria-label={`Show hostel photo ${i + 1}`}
+            tabIndex={d === 0 ? -1 : 0}
+          >
+            <img src={src} alt={d === 0 ? 'Youth Hostel Agra building' : ''} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+          </button>
+        );
+      })}
+      <div className="deck3d__dots" aria-hidden="true">
+        {photos.map((_, i) => <span key={i} className={i === active ? 'is-on' : ''} />)}
       </div>
-      <div className="ring3d__floor" />
     </div>
   );
 }
@@ -99,7 +112,7 @@ export default function Hero() {
         </div>
 
         <motion.div className="cine__stage" {...fade(0.4, 30)}>
-          <PhotoRing />
+          <PhotoDeck />
           {CHIPS.map((c) => (
             <div key={c.top} className="stage-chip" aria-hidden="true">
               <span style={{ fontSize: 20 }}>{c.icon}</span>
