@@ -11,7 +11,7 @@ export default function BookingConfirmPage() {
         <div style={{ width: 76, height: 76, borderRadius: '50%', background: 'var(--navy)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 22px', fontSize: 36 }} aria-hidden="true">✓</div>
         <h1 style={{ font: '800 clamp(1.9rem, 5vw, 2.4rem) var(--display)', color: 'var(--navy)', marginBottom: 12 }}>Thank you!</h1>
         <p style={{ color: 'var(--muted)', fontSize: 16, lineHeight: 1.6, marginBottom: 28 }}>
-          Your booking request has been sent to the Youth Hostel Agra office on WhatsApp. The office will reply to you shortly.
+          Once your WhatsApp message reaches the Youth Hostel Agra office, they will reply to you there shortly. If you did not press Send in WhatsApp, tap “Open WhatsApp” below to send it.
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link to="/" className="btn btn-primary">Back to home</Link>

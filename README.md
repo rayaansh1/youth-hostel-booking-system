@@ -85,14 +85,7 @@ cd server
 npm install
 ```
 
-Edit `.env` file:
-
-```env
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/youth-hostel-agra
-JWT_SECRET=your_super_secret_key_here
-WHATSAPP_PHONE=919368054835
-```
+Create a local `.env` file (never commit it) with the server settings: port, database URI, JWT secret and WhatsApp number. Keep the real values private; on Vercel set them as environment variables.
 
 Start backend:
 
