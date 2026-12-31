@@ -20,6 +20,13 @@ export default function PhotoCarousel({ photos, alt, interval = 4200, wide = fal
     return () => clearInterval(t);
   }, [count, reduce, hover, inView, interval]);
 
+  // warm the cache with the next photo so slides never wait on the network
+  useEffect(() => {
+    if (count < 2 || !inView) return;
+    const im = new Image();
+    im.src = photos[(index + 1) % count];
+  }, [index, count, inView, photos]);
+
   const variants = {
     enter: (d) => ({ x: reduce ? 0 : `${d * 100}%`, opacity: reduce ? 0 : 1, scale: 1.02 }),
     center: { x: 0, opacity: 1, scale: 1 },
@@ -49,7 +56,7 @@ export default function PhotoCarousel({ photos, alt, interval = 4200, wide = fal
           exit="exit"
           transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
           draggable={false}
-          loading={index === 0 ? 'eager' : 'lazy'}
+          decoding="async"
           drag={count > 1 ? 'x' : false}
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.25}
