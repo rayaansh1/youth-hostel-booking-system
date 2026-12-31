@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import RoomCard from '../components/RoomCard';
 import StaySections from '../components/StaySections';
-import SearchBar from '../components/SearchBar';
 import PhotoCarousel from '../components/PhotoCarousel';
 import { PRODUCTS, RESOURCE_CENTRE, PARKING, minPrice } from '../data/rooms';
 import { nightsBetween, formatDate } from '../utils/dates';
@@ -55,10 +54,6 @@ export default function RoomsPage() {
 
       <section className="section" style={{ paddingTop: 32 }}>
         <div className="container">
-          <div style={{ marginBottom: 28 }}>
-            <SearchBar compact initial={{ checkIn, checkOut, guests }} />
-          </div>
-
           {hasDates && (
             <div className="notice" role="status">
               Showing prices for <b>{nights} night{nights > 1 ? 's' : ''}</b> · {formatDate(checkIn)} → {formatDate(checkOut)} · {guests} guest{guests === '1' ? '' : 's'}

@@ -50,7 +50,7 @@ export default function StaySections({ nights = 0, guests = 1, search = '' }) {
         <section key={s.id} id={`sec-${s.id}`} className={`section stay${i % 2 === 0 ? ' section--alt' : ''}`}>
           <div className="container">
             <Head n={String(i + 1).padStart(2, '0')} title={s.title} note={s.note} />
-            <div className={`grid grid--rooms${s.ids.length === 1 ? ' grid--one' : ''}`}>
+            <div className={`grid grid--rooms${s.ids.length === 1 ? ' grid--one' : s.ids.length === 2 ? ' grid--two' : ''}`}>
               {s.ids.map((id) => <RoomCard key={id} product={getProduct(id)} nights={nights} guests={guests} search={search} />)}
             </div>
           </div>

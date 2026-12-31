@@ -548,3 +548,7 @@ textarea.input { min-height: 96px; resize: vertical; }
 .stay-jump .container { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
 .stay-jump .container::-webkit-scrollbar { display: none; }
 .stay-jump .chip { flex: none; text-decoration: none; }
+
+.grid--two { grid-template-columns: repeat(2, minmax(0, 420px)) !important; justify-content: center; }
+@media (max-width: 760px) { .grid--two { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 900px) { .cine { min-height: auto; } .cine__inner { align-items: start; padding-top: calc(var(--nav-h) + 56px); } .ministry { width: 100%; } }
