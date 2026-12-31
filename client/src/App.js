@@ -1,18 +1,20 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
-import RoomsPage from './pages/RoomsPage';
-import BookingPage from './pages/BookingPage';
-import BookingConfirmPage from './pages/BookingConfirmPage';
-import { GalleryPage, ContactPage } from './pages/GalleryContact';
-import OfficePage from './pages/OfficePage';
-import ExplorePage from './pages/ExplorePage';
-import ReviewsPage from './pages/ReviewsPage';
-import AvailabilityPage from './pages/AvailabilityPage';
-import { LoginPage, RegisterPage } from './pages/AuthPages';
-import AdminDashboard from './pages/AdminDashboard';
+const RoomsPage = lazy(() => import('./pages/RoomsPage'));
+const BookingPage = lazy(() => import('./pages/BookingPage'));
+const BookingConfirmPage = lazy(() => import('./pages/BookingConfirmPage'));
+const GalleryPage = lazy(() => import('./pages/GalleryContact').then((m) => ({ default: m.GalleryPage })));
+const ContactPage = lazy(() => import('./pages/GalleryContact').then((m) => ({ default: m.ContactPage })));
+const OfficePage = lazy(() => import('./pages/OfficePage'));
+const ExplorePage = lazy(() => import('./pages/ExplorePage'));
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage'));
+const AvailabilityPage = lazy(() => import('./pages/AvailabilityPage'));
+const LoginPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.RegisterPage })));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 import MobileCTA from './components/MobileCTA';
 import useReveal from './hooks/useReveal';
 
@@ -34,6 +36,7 @@ export default function App() {
       <Reveal />
       <Navbar />
       <main style={{ minHeight: '100vh' }}>
+        <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/rooms" element={<RoomsPage />} />
@@ -51,6 +54,7 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
       <MobileCTA />
