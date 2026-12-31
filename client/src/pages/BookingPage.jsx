@@ -103,6 +103,28 @@ export default function BookingPage() {
     window.scrollTo({ top: 0 });
   };
 
+  // Open WhatsApp in this tab. The thank-you page is shown only when the guest
+  // comes back from WhatsApp (never before the message has been opened).
+  const goWhatsApp = (url, state) => {
+    try { sessionStorage.setItem('yha_pending', JSON.stringify(state)); } catch (e) { /* ignore */ }
+    window.location.href = url;
+  };
+
+  React.useEffect(() => {
+    const check = () => {
+      let raw = null;
+      try { raw = sessionStorage.getItem('yha_pending'); } catch (e) { /* ignore */ }
+      if (!raw) return;
+      try { sessionStorage.removeItem('yha_pending'); } catch (e) { /* ignore */ }
+      navigate('/booking-confirm', { state: JSON.parse(raw) });
+    };
+    const onVis = () => { if (document.visibilityState === 'visible') check(); };
+    check(); // returned via the back button (page reloaded)
+    window.addEventListener('pageshow', check);
+    document.addEventListener('visibilitychange', onVis);
+    return () => { window.removeEventListener('pageshow', check); document.removeEventListener('visibilitychange', onVis); };
+  }, [navigate]);
+
   const confirmBooking = async () => {
     if (!agree) return;
     setFormError('');
@@ -135,19 +157,15 @@ export default function BookingPage() {
       const data = await res.json();
       if (!data.booking) throw new Error('Unexpected response');
       const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMsg(data.booking.bookingId || bookingId0))}`;
-      window.open(whatsappURL, '_blank');
-      navigate('/booking-confirm', { state: { booking: data.booking, whatsappURL } });
+      goWhatsApp(whatsappURL, { booking: data.booking, whatsappURL });
     } catch (err) {
       // Backend unreachable: fall back to a WhatsApp-only request so the guest is never stuck.
       const bookingId = bookingId0;
       const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMsg(bookingId))}`;
-      window.open(whatsappURL, '_blank');
-      navigate('/booking-confirm', {
-        state: {
-          offline: true,
-          whatsappURL,
-          booking: { bookingId, ...payload, checkIn: form.checkIn, checkOut },
-        },
+      goWhatsApp(whatsappURL, {
+        offline: true,
+        whatsappURL,
+        booking: { bookingId, ...payload, checkIn: form.checkIn, checkOut },
       });
     } finally {
       setLoading(false);
