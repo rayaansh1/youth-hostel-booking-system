@@ -552,3 +552,7 @@ textarea.input { min-height: 96px; resize: vertical; }
 .grid--two { grid-template-columns: repeat(2, minmax(0, 420px)) !important; justify-content: center; }
 @media (max-width: 760px) { .grid--two { grid-template-columns: minmax(0, 1fr) !important; } }
 @media (max-width: 900px) { .cine { min-height: auto; } .cine__inner { align-items: start; padding-top: calc(var(--nav-h) + 56px); } .ministry { width: 100%; } }
+
+.ministry { flex-direction: row !important; align-items: center; gap: 14px !important; }
+.ministry__txt { display: flex; flex-direction: column; gap: 4px; }
+.ministry__logo { height: 52px; width: auto; flex: none; }

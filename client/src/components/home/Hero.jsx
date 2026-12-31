@@ -1,3 +1,4 @@
+import emblem from '../../assets/images/emblem.png';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -90,8 +91,11 @@ export default function Hero() {
       <div className="container cine__inner">
         <div className="cine__copy">
           <motion.div className="ministry" {...fade(0.05, 16)}>
-            <b>Ministry of Youth Affairs &amp; Sports</b>
-            <span>Government of India · <span lang="hi">युवा कार्यक्रम एवं खेल मंत्रालय</span></span>
+            <img className="ministry__logo" src={emblem} alt="Emblem of India" width="44" height="52" />
+            <div className="ministry__txt">
+              <b>Ministry of Youth Affairs &amp; Sports</b>
+              <span>Government of India · <span lang="hi">युवा कार्यक्रम एवं खेल मंत्रालय</span></span>
+            </div>
           </motion.div>
 
           <h1 className="cine__title">
