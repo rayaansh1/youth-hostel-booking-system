@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -7,11 +7,14 @@ import RoomsPage from './pages/RoomsPage';
 import BookingPage from './pages/BookingPage';
 import BookingConfirmPage from './pages/BookingConfirmPage';
 import { GalleryPage, ContactPage } from './pages/GalleryContact';
+import OfficePage from './pages/OfficePage';
 import ExplorePage from './pages/ExplorePage';
 import ReviewsPage from './pages/ReviewsPage';
 import AvailabilityPage from './pages/AvailabilityPage';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 import AdminDashboard from './pages/AdminDashboard';
+import MobileCTA from './components/MobileCTA';
+import useReveal from './hooks/useReveal';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -19,10 +22,16 @@ function ScrollToTop() {
   return null;
 }
 
+function Reveal() {
+  useReveal();
+  return null;
+}
+
 export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <Reveal />
       <Navbar />
       <main style={{ minHeight: '100vh' }}>
         <Routes>
@@ -30,6 +39,8 @@ export default function App() {
           <Route path="/rooms" element={<RoomsPage />} />
           <Route path="/book/:roomId" element={<BookingPage />} />
           <Route path="/booking-confirm" element={<BookingConfirmPage />} />
+          <Route path="/office" element={<OfficePage />} />
+          <Route path="/youth-office" element={<Navigate to="/office" replace />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/explore" element={<ExplorePage />} />
@@ -42,6 +53,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <MobileCTA />
     </Router>
   );
 }

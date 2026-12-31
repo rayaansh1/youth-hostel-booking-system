@@ -10,7 +10,7 @@ const buildWhatsAppURL = (booking) => {
     `👤 *Guest:* ${booking.guestName}\n` +
     `📞 *Phone:* ${booking.guestPhone}\n` +
     `📧 *Email:* ${booking.guestEmail}\n` +
-    `🛏️ *Room:* ${booking.roomName}\n` +
+    `🛏️ *Room:* ${booking.roomName}${booking.plan ? ` · ${booking.plan}` : ''}\n` +
     `📅 *Check-in:* ${new Date(booking.checkIn).toDateString()}\n` +
     `📅 *Check-out:* ${new Date(booking.checkOut).toDateString()}\n` +
     `👥 *Guests:* ${booking.guests}\n` +

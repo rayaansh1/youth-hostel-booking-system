@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { WHATSAPP_NUMBER } from '../data/rooms';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -44,35 +45,39 @@ const AdminDashboard = () => {
     } catch (err) { setBookings(bookings.map(b => b._id === id ? { ...b, status } : b)); }
   };
 
-  const statusColor = { confirmed: '#2ECC71', pending: '#F39C12', cancelled: '#E74C3C', completed: '#3498DB' };
+  const statusColor = { confirmed: '#138808', pending: '#B26A00', cancelled: '#C62828', completed: '#1D5FD1' };
+  const statusBg = { confirmed: '#E7F5E4', pending: '#FFF3DC', cancelled: '#FDECEC', completed: '#EAF1FB' };
 
   const statCards = [
-    { label: 'Total Bookings', val: stats.totalBookings, icon: '📋', color: '#C9A84C' },
-    { label: 'Confirmed', val: stats.confirmedBookings, icon: '✅', color: '#2ECC71' },
-    { label: 'Pending', val: stats.pendingBookings, icon: '⏳', color: '#F39C12' },
-    { label: 'Total Guests', val: stats.totalUsers, icon: '👥', color: '#3498DB' },
-    { label: 'Total Revenue', val: `₹${Number(stats.totalRevenue).toLocaleString()}`, icon: '💰', color: '#C9A84C' },
+    { label: 'Total Bookings', val: stats.totalBookings, icon: '📋', color: '#0B2A5B' },
+    { label: 'Confirmed', val: stats.confirmedBookings, icon: '✅', color: '#138808' },
+    { label: 'Pending', val: stats.pendingBookings, icon: '⏳', color: '#B26A00' },
+    { label: 'Total Guests', val: stats.totalUsers, icon: '👥', color: '#1D5FD1' },
+    { label: 'Total Revenue', val: `₹${Number(stats.totalRevenue).toLocaleString()}`, icon: '💰', color: '#0B2A5B' },
   ];
 
+  const th = { padding: '14px 16px', textAlign: 'left', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--navy)', whiteSpace: 'nowrap' };
+  const td = { padding: '14px 16px', fontSize: 13, color: 'var(--text)' };
+
   return (
-    <div style={{ minHeight: '100vh', background: '#0A0A0A', paddingTop: 80 }}>
+    <div className="v2" style={{ minHeight: '100vh', background: 'var(--bg-soft)' }}>
       {/* Header */}
-      <div style={{ background: '#111', borderBottom: '1px solid rgba(201,168,76,0.15)', padding: '32px 32px 0' }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
+      <div style={{ background: '#fff', borderBottom: '1px solid var(--line)', padding: 'calc(var(--nav-h) + 24px) 0 0' }}>
+        <div className="container" style={{ maxWidth: 1400 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
             <div>
-              <span style={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: '#C9A84C' }}>Admin Panel</span>
-              <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: 28, fontWeight: 700, color: '#FFF', marginTop: 4 }}>Youth Hostel Dashboard</h1>
+              <span className="eyebrow">Admin Panel</span>
+              <h1 style={{ font: '800 clamp(1.5rem, 4vw, 2rem) var(--display)', color: 'var(--navy)', letterSpacing: '-0.02em', marginTop: 6 }}>Youth Hostel Dashboard</h1>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <span style={{ fontSize: 14, color: '#888' }}>Welcome, {user.name || 'Admin'}</span>
-              <button onClick={fetchData} style={{ padding: '8px 20px', background: 'transparent', border: '1px solid rgba(201,168,76,0.4)', color: '#C9A84C', borderRadius: 2, fontSize: 12, letterSpacing: 1, cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>↻ Refresh</button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 14, color: 'var(--muted)' }}>Welcome, {user.name || 'Admin'}</span>
+              <button type="button" onClick={fetchData} className="btn btn-outline">↻ Refresh</button>
             </div>
           </div>
           {/* Tabs */}
           <div style={{ display: 'flex', gap: 0 }}>
             {['overview', 'bookings'].map(t => (
-              <button key={t} onClick={() => setTab(t)} style={{ padding: '12px 28px', background: 'transparent', border: 'none', borderBottom: tab === t ? '2px solid #C9A84C' : '2px solid transparent', color: tab === t ? '#C9A84C' : '#666', fontSize: 13, letterSpacing: 1.5, textTransform: 'uppercase', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif', fontWeight: 600, transition: 'all 0.3s' }}>
+              <button key={t} type="button" onClick={() => setTab(t)} style={{ padding: '12px 24px', background: 'transparent', border: 'none', borderBottom: tab === t ? '3px solid var(--navy)' : '3px solid transparent', color: tab === t ? 'var(--navy)' : 'var(--muted)', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif', fontWeight: 700 }}>
                 {t}
               </button>
             ))}
@@ -80,11 +85,11 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1400, margin: '0 auto', padding: '40px 32px' }}>
+      <div className="container" style={{ maxWidth: 1400, padding: '32px 16px 64px' }}>
         {loading ? (
           <div style={{ textAlign: 'center', padding: 80 }}>
-            <div style={{ width: 48, height: 48, border: '3px solid rgba(201,168,76,0.3)', borderTop: '3px solid #C9A84C', borderRadius: '50%', margin: '0 auto 16px', animation: 'spin 1s linear infinite' }} />
-            <p style={{ color: '#888' }}>Loading dashboard...</p>
+            <div style={{ width: 48, height: 48, border: '3px solid var(--sky-2)', borderTop: '3px solid var(--navy)', borderRadius: '50%', margin: '0 auto 16px', animation: 'spin 1s linear infinite' }} />
+            <p style={{ color: 'var(--muted)' }}>Loading dashboard...</p>
             <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
           </div>
         ) : (
@@ -92,29 +97,26 @@ const AdminDashboard = () => {
             {tab === 'overview' && (
               <>
                 {/* Stat Cards */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 20, marginBottom: 40 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 20, marginBottom: 32 }}>
                   {statCards.map(s => (
-                    <div key={s.label} style={{ background: '#1A1A1A', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 6, padding: '24px 28px', borderTop: `3px solid ${s.color}` }}>
-                      <div style={{ fontSize: 28, marginBottom: 12 }}>{s.icon}</div>
-                      <div style={{ fontFamily: 'Playfair Display, serif', fontSize: 28, fontWeight: 800, color: s.color, marginBottom: 4 }}>{s.val}</div>
-                      <div style={{ fontSize: 12, color: '#888', letterSpacing: 1.5, textTransform: 'uppercase' }}>{s.label}</div>
+                    <div key={s.label} className="panel" style={{ borderTop: `3px solid ${s.color}`, padding: '22px 24px', marginTop: 0 }}>
+                      <div style={{ fontSize: 26, marginBottom: 10 }}>{s.icon}</div>
+                      <div style={{ font: '800 28px var(--display)', color: s.color, marginBottom: 4 }}>{s.val}</div>
+                      <div style={{ fontSize: 12, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>{s.label}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Quick Actions */}
-                <div style={{ background: '#1A1A1A', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 6, padding: '28px' }}>
-                  <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: 18, color: '#FFF', marginBottom: 20 }}>Quick Actions</h3>
+                <div className="panel">
+                  <h2>Quick Actions</h2>
                   <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                     {[
                       { label: '📋 View All Bookings', action: () => setTab('bookings') },
-                      { label: '💬 WhatsApp Owner', action: () => window.open('https://wa.me/919368054835', '_blank') },
+                      { label: '💬 WhatsApp Owner', action: () => window.open(`https://wa.me/${WHATSAPP_NUMBER}`, '_blank') },
                       { label: '🏠 View Website', action: () => window.open('/', '_blank') },
                     ].map(a => (
-                      <button key={a.label} onClick={a.action} style={{ padding: '12px 24px', background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.2)', color: '#C9A84C', borderRadius: 2, fontSize: 13, cursor: 'pointer', fontFamily: 'DM Sans, sans-serif', transition: 'all 0.3s' }}
-                        onMouseEnter={e => { e.currentTarget.style.background = 'rgba(201,168,76,0.2)'; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = 'rgba(201,168,76,0.1)'; }}
-                      >{a.label}</button>
+                      <button key={a.label} type="button" onClick={a.action} className="btn btn-soft">{a.label}</button>
                     ))}
                   </div>
                 </div>
@@ -122,42 +124,42 @@ const AdminDashboard = () => {
             )}
 
             {tab === 'bookings' && (
-              <div style={{ background: '#1A1A1A', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 6, overflow: 'hidden' }}>
-                <div style={{ padding: '24px 28px', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: 20, color: '#FFF' }}>All Bookings ({bookings.length})</h3>
+              <div className="panel" style={{ padding: 0, overflow: 'hidden' }}>
+                <div style={{ padding: '22px 24px', borderBottom: '1px solid var(--line)' }}>
+                  <h2 style={{ margin: 0 }}>All Bookings ({bookings.length})</h2>
                 </div>
                 <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 860 }}>
                     <thead>
-                      <tr style={{ background: 'rgba(201,168,76,0.05)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                      <tr style={{ background: 'var(--sky)', borderBottom: '1px solid var(--sky-2)' }}>
                         {['Booking ID', 'Guest', 'Room', 'Check-in', 'Check-out', 'Amount', 'Status', 'Actions'].map(h => (
-                          <th key={h} style={{ padding: '14px 16px', textAlign: 'left', fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: '#C9A84C', fontFamily: 'DM Sans, sans-serif' }}>{h}</th>
+                          <th key={h} style={th}>{h}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody>
                       {bookings.map((b, i) => (
-                        <tr key={b._id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
-                          <td style={{ padding: '14px 16px', fontSize: 13, color: '#C9A84C', fontFamily: 'monospace' }}>{b.bookingId}</td>
-                          <td style={{ padding: '14px 16px' }}>
-                            <div style={{ fontSize: 14, color: '#FFF', fontWeight: 500 }}>{b.guestName}</div>
-                            <div style={{ fontSize: 12, color: '#888' }}>{b.guestPhone}</div>
+                        <tr key={b._id} style={{ borderBottom: '1px solid var(--line)', background: i % 2 === 0 ? '#fff' : 'var(--bg-soft)' }}>
+                          <td style={{ ...td, color: 'var(--navy)', fontFamily: 'monospace', fontWeight: 700 }}>{b.bookingId}</td>
+                          <td style={td}>
+                            <div style={{ fontSize: 14, color: 'var(--text)', fontWeight: 600 }}>{b.guestName}</div>
+                            <div style={{ fontSize: 12, color: 'var(--muted)' }}>{b.guestPhone}</div>
                           </td>
-                          <td style={{ padding: '14px 16px', fontSize: 13, color: '#CCC' }}>{b.roomName}</td>
-                          <td style={{ padding: '14px 16px', fontSize: 13, color: '#CCC' }}>{b.checkIn ? new Date(b.checkIn).toLocaleDateString() : b.checkIn}</td>
-                          <td style={{ padding: '14px 16px', fontSize: 13, color: '#CCC' }}>{b.checkOut ? new Date(b.checkOut).toLocaleDateString() : b.checkOut}</td>
-                          <td style={{ padding: '14px 16px', fontSize: 14, fontWeight: 700, color: '#C9A84C' }}>₹{Number(b.totalAmount).toLocaleString()}</td>
-                          <td style={{ padding: '14px 16px' }}>
-                            <span style={{ padding: '4px 12px', borderRadius: 50, fontSize: 11, fontWeight: 700, background: `${statusColor[b.status]}20`, color: statusColor[b.status] || '#888' }}>
+                          <td style={td}>{b.roomName}</td>
+                          <td style={td}>{b.checkIn ? new Date(b.checkIn).toLocaleDateString() : b.checkIn}</td>
+                          <td style={td}>{b.checkOut ? new Date(b.checkOut).toLocaleDateString() : b.checkOut}</td>
+                          <td style={{ ...td, fontSize: 14, fontWeight: 700, color: 'var(--navy)' }}>₹{Number(b.totalAmount).toLocaleString()}</td>
+                          <td style={td}>
+                            <span style={{ padding: '4px 12px', borderRadius: 50, fontSize: 11, fontWeight: 700, background: statusBg[b.status] || 'var(--bg-soft)', color: statusColor[b.status] || 'var(--muted)' }}>
                               {b.status?.toUpperCase()}
                             </span>
                           </td>
-                          <td style={{ padding: '14px 16px' }}>
+                          <td style={td}>
                             <div style={{ display: 'flex', gap: 6 }}>
                               {b.status === 'pending' && (
-                                <button onClick={() => updateStatus(b._id, 'confirmed')} style={{ padding: '5px 12px', background: 'rgba(46,204,113,0.15)', border: '1px solid rgba(46,204,113,0.3)', color: '#2ECC71', borderRadius: 2, fontSize: 11, cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>Confirm</button>
+                                <button type="button" onClick={() => updateStatus(b._id, 'confirmed')} style={{ padding: '6px 12px', background: 'var(--green-bg)', border: '1px solid #BFE3BA', color: 'var(--green)', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>Confirm</button>
                               )}
-                              <button onClick={() => { const msg = `Booking ${b.bookingId} - ${b.guestName} - ${b.roomName}`; window.open(`https://wa.me/${b.guestPhone?.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank'); }} style={{ padding: '5px 12px', background: 'rgba(37,211,102,0.15)', border: '1px solid rgba(37,211,102,0.3)', color: '#25D366', borderRadius: 2, fontSize: 11, cursor: 'pointer' }}>WA</button>
+                              <button type="button" onClick={() => { const msg = `Booking ${b.bookingId} - ${b.guestName} - ${b.roomName}`; window.open(`https://wa.me/${b.guestPhone?.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank'); }} style={{ padding: '6px 12px', background: '#E8F8EE', border: '1px solid #B8E6C8', color: '#1A8F47', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>WA</button>
                             </div>
                           </td>
                         </tr>
@@ -165,7 +167,7 @@ const AdminDashboard = () => {
                     </tbody>
                   </table>
                   {bookings.length === 0 && (
-                    <div style={{ padding: '60px', textAlign: 'center', color: '#888' }}>
+                    <div style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--muted)' }}>
                       <div style={{ fontSize: 40, marginBottom: 16 }}>📋</div>
                       <p>No bookings yet</p>
                     </div>
