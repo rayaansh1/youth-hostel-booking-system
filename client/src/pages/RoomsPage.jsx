@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import RoomCard from '../components/RoomCard';
+import StaySections from '../components/StaySections';
 import SearchBar from '../components/SearchBar';
 import PhotoCarousel from '../components/PhotoCarousel';
 import { PRODUCTS, RESOURCE_CENTRE, PARKING, minPrice } from '../data/rooms';
@@ -40,6 +41,8 @@ export default function RoomsPage() {
     return base;
   }, [filter, sort]);
 
+  const grouped = filter === 'all' && sort === 'recommended';
+
   return (
     <div className="v2">
       <header className="page-head">
@@ -76,22 +79,27 @@ export default function RoomsPage() {
             </select>
           </div>
 
-          <div className="grid grid--rooms">
-            {list.map((p) => <RoomCard key={p.id} product={p} nights={hasDates ? nights : 0} guests={Number(guests) || 1} search={search} />)}
-          </div>
-
-          {(filter === 'all' || filter === 'spaces') && (
-            <div className="grid grid--rooms" style={{ marginTop: 32 }}>
-              {[RESOURCE_CENTRE, PARKING].map((x) => (
-                <article key={x.name} className="room-card">
-                  <div className="room-card__media"><PhotoCarousel photos={x.photos} alt={x.name} /><span className="badge">{x.tag}</span></div>
-                  <div className="room-card__body"><h3>{x.name}</h3><p style={{ color: 'var(--muted)', fontSize: 14 }}>{x.desc}</p></div>
-                </article>
-              ))}
-            </div>
+          {!grouped && (
+            <>
+              <div className="grid grid--rooms">
+                {list.map((p) => <RoomCard key={p.id} product={p} nights={hasDates ? nights : 0} guests={Number(guests) || 1} search={search} />)}
+              </div>
+              {filter === 'spaces' && (
+                <div className="grid grid--rooms" style={{ marginTop: 32 }}>
+                  {[RESOURCE_CENTRE, PARKING].map((x) => (
+                    <article key={x.name} className="room-card">
+                      <div className="room-card__media"><PhotoCarousel photos={x.photos} alt={x.name} /><span className="badge">{x.tag}</span></div>
+                      <div className="room-card__body"><h3>{x.name}</h3><p style={{ color: 'var(--muted)', fontSize: 14 }}>{x.desc}</p></div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>
+
+      {grouped && <StaySections nights={hasDates ? nights : 0} guests={Number(guests) || 1} search={search} />}
     </div>
   );
 }

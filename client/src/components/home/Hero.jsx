@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import SearchBar from '../SearchBar';
 import Aurora from '../motion/Aurora';
 import Magnetic from '../motion/Magnetic';
 
@@ -121,10 +120,6 @@ export default function Hero() {
           ))}
         </motion.div>
       </div>
-
-      <motion.div className="cine__search container" {...fade(0.95, 40)}>
-        <SearchBar variant="glass" />
-      </motion.div>
     </section>
   );
 }

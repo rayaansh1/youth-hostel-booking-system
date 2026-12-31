@@ -173,20 +173,20 @@ export default function BookingPage() {
     return (
       <div className="v2" style={{ paddingTop: 'calc(var(--nav-h) + 32px)', paddingBottom: 72 }}>
         <div className="container" style={{ maxWidth: 820 }}>
-          <button type="button" className="link-btn" onClick={() => setStep('form')} style={{ marginBottom: 14, display: 'block' }}>← Edit details / विवरण बदलें</button>
-          <span className="eyebrow">Step 2 of 2 · चरण 2 / 2</span>
-          <h1 className="title" style={{ marginBottom: 24 }}>Review &amp; confirm <span style={{ fontWeight: 600 }}>/ जांचें और कन्फर्म करें</span></h1>
+          <button type="button" className="link-btn" onClick={() => setStep('form')} style={{ marginBottom: 14, display: 'block' }}>← Edit details</button>
+          <span className="eyebrow">Step 2 of 2</span>
+          <h1 className="title" style={{ marginBottom: 24 }}>Review &amp; confirm</h1>
 
           <section className="panel" style={{ marginBottom: 20 }}>
-            <h2 style={{ font: '700 18px var(--display)', color: 'var(--navy)', marginBottom: 12 }}>Booking summary / बुकिंग विवरण</h2>
-            <div className="summary__row"><span>Guest / अतिथि</span><b>{form.guestName}</b></div>
-            <div className="summary__row"><span>Phone / फ़ोन</span><b>{form.guestPhone}</b></div>
-            <div className="summary__row"><span>Room / कक्ष</span><b>{product.name} · {plan.label}</b></div>
-            <div className="summary__row"><span>{nightly ? 'Check-in / आगमन' : 'Date / दिनांक'}</span><b>{formatDate(form.checkIn)}</b></div>
-            {nightly && <div className="summary__row"><span>Check-out / प्रस्थान</span><b>{formatDate(form.checkOut)}</b></div>}
-            <div className="summary__row"><span>Guests / अतिथि संख्या</span><b>{guestCount}</b></div>
-            <div className="summary__row"><span>Total / कुल राशि</span><b>{formatINR(total)}</b></div>
-            <div className="summary__total"><span style={{ color: 'var(--navy)', fontWeight: 700 }}>50% advance / 50% अग्रिम</span><strong>{formatINR(advance)}</strong></div>
+            <h2 style={{ font: '700 18px var(--display)', color: 'var(--navy)', marginBottom: 12 }}>Booking summary</h2>
+            <div className="summary__row"><span>Guest</span><b>{form.guestName}</b></div>
+            <div className="summary__row"><span>Phone</span><b>{form.guestPhone}</b></div>
+            <div className="summary__row"><span>Room</span><b>{product.name} · {plan.label}</b></div>
+            <div className="summary__row"><span>{nightly ? 'Check-in' : 'Date'}</span><b>{formatDate(form.checkIn)}</b></div>
+            {nightly && <div className="summary__row"><span>Check-out</span><b>{formatDate(form.checkOut)}</b></div>}
+            <div className="summary__row"><span>Guests</span><b>{guestCount}</b></div>
+            <div className="summary__row"><span>Total</span><b>{formatINR(total)}</b></div>
+            <div className="summary__total"><span style={{ color: 'var(--navy)', fontWeight: 700 }}>50% advance</span><strong>{formatINR(advance)}</strong></div>
           </section>
 
           <section className="panel" style={{ marginBottom: 20 }}>
@@ -203,9 +203,8 @@ export default function BookingPage() {
 
           {isDorm && (
             <section className="panel" style={{ marginBottom: 20, background: 'var(--sky)', borderColor: 'var(--sky-2)' }}>
-              <h2 style={{ font: '700 18px var(--display)', color: 'var(--navy)', marginBottom: 6 }}>Follow us &amp; get a discount / फॉलो करें और छूट पाएं</h2>
+              <h2 style={{ font: '700 18px var(--display)', color: 'var(--navy)', marginBottom: 6 }}>Follow us &amp; get a discount</h2>
               <p style={{ lineHeight: 1.55 }}>Follow Youth Hostel Agra on social media. Followers may get a discount on dormitory bookings. Ask the office on WhatsApp.</p>
-              <p lang="hi" style={{ color: 'var(--muted)', lineHeight: 1.55, marginTop: 2 }}>सोशल मीडिया पर यूथ हॉस्टल आगरा को फॉलो करें। फॉलोअर्स को डॉर्मिटरी बुकिंग पर छूट मिल सकती है। कार्यालय से व्हाट्सएप पर पूछें।</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
                 {SOCIAL.map((s) => <a key={s.id} className="btn btn-outline" href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
               </div>
@@ -214,14 +213,14 @@ export default function BookingPage() {
 
           <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 16, border: '1px solid var(--line)', borderRadius: 14, background: '#fff', cursor: 'pointer' }}>
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, accentColor: 'var(--navy)', flex: 'none' }} />
-            <span><b>I have read and agree to the above terms.</b><br /><span lang="hi" style={{ color: 'var(--muted)' }}>मैंने उपरोक्त शर्तें पढ़ ली हैं और मैं उनसे सहमत हूँ।</span></span>
+            <span><b>I have read and agree to the above terms.</b></span>
           </label>
 
           {formError && <div className="alert" role="alert" style={{ marginTop: 16 }}>{formError}</div>}
           <button type="button" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 18 }} disabled={!agree || loading} onClick={confirmBooking}>
             {loading ? 'Please wait…' : 'Confirm booking on WhatsApp'}
           </button>
-          <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 10, textAlign: 'center' }}>The office will reply on WhatsApp. / कार्यालय व्हाट्सएप पर उत्तर देगा।</p>
+          <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 10, textAlign: 'center' }}>The office will reply on WhatsApp.</p>
         </div>
       </div>
     );

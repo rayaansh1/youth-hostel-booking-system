@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/home/Hero';
 import ExploreScroll from '../components/home/ExploreScroll';
-import RoomCard from '../components/RoomCard';
+import StaySections from '../components/StaySections';
 import PhotoCarousel from '../components/PhotoCarousel';
 import Aurora from '../components/motion/Aurora';
 import Reveal from '../components/motion/Reveal';
 import Counter from '../components/motion/Counter';
 import Magnetic from '../components/motion/Magnetic';
 import { withPhotos } from '../data/photoFolders';
-import { PRODUCTS, RESOURCE_CENTRE, PARKING, WHATSAPP_NUMBER, PHONES, EMAIL, ADDRESS, SOCIAL } from '../data/rooms';
+import { WHATSAPP_NUMBER, PHONES, EMAIL, ADDRESS, SOCIAL } from '../data/rooms';
 
 import exploreTajMahal from '../assets/images/explore_taj_mahal.jpeg';
 import exploreAgraFort from '../assets/images/explore_agra_fort.jpg';
@@ -68,6 +68,7 @@ const FACILITIES = [
 ];
 
 const WA = `https://wa.me/${WHATSAPP_NUMBER}`;
+const SOC_ICON = { instagram: 'IG', facebook: 'f', twitter: '𝕏', threads: '@', youtube: '▶' };
 
 function SectionHead({ eyebrow, title, lead, align = 'center' }) {
   return (
@@ -75,21 +76,6 @@ function SectionHead({ eyebrow, title, lead, align = 'center' }) {
       <span className="eyebrow">{eyebrow}</span>
       <h2 className="title">{title}</h2>
       {lead && <p className="lead">{lead}</p>}
-    </Reveal>
-  );
-}
-
-function Feature({ data, flip, children, cta }) {
-  return (
-    <Reveal className={`feature${flip ? ' feature--flip' : ''}`}>
-      <div className="feature__media"><PhotoCarousel photos={data.photos} alt={data.name} /></div>
-      <div className="feature__body">
-        <span className="badge" style={{ alignSelf: 'flex-start', position: 'static' }}>{data.tag}</span>
-        <h3>{data.name}</h3>
-        <p>{data.desc}</p>
-        {children}
-        {cta}
-      </div>
     </Reveal>
   );
 }
@@ -108,7 +94,6 @@ export default function HomePage() {
     return () => { alive = false; };
   }, []);
 
-  const pick = (g) => PRODUCTS.filter((p) => p.group === g);
   const years = new Date().getFullYear() - 1956;
 
   return (
@@ -152,40 +137,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ROOMS */}
-      <section className="section" id="rooms">
+      {/* FOLLOW US */}
+      <section className="section" id="social">
         <div className="container">
-          <SectionHead eyebrow="Stay" title={<>Rooms &amp; <em>dormitories</em></>} lead="Every room fits up to 2 people. Children above 5 years pay 50% of the tariff. Student dormitory beds are a fixed ₹200." />
-          <div className="grid grid--rooms">
-            {[...pick('rooms'), ...pick('dorms')].map((p) => <RoomCard key={p.id} product={p} />)}
+          <SectionHead eyebrow="Stay connected" title={<>Follow <em>Youth Hostel Agra</em></>} lead="Tap any account to open it directly. Follow us for updates, photos and offers." />
+          <div className="soc-grid">
+            {SOCIAL.map((s, i) => (
+              <Reveal key={s.id} delay={i * 0.05}>
+                <a className="soc" href={s.href} target="_blank" rel="noreferrer" data-soc={s.id}>
+                  <span className="soc__icon" aria-hidden="true">{SOC_ICON[s.id]}</span>
+                  <span className="soc__text"><b>{s.label}</b><small>{s.handle}</small></span>
+                  <span className="soc__go" aria-hidden="true">&rarr;</span>
+                </a>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* SPACES */}
-      <section className="section section--alt" id="spaces">
-        <div className="container">
-          <SectionHead eyebrow="Events &amp; gatherings" title={<>Halls &amp; <em>shared spaces</em></>} lead="Hold a workshop, a seminar or a group meal on the premises." />
-          <div className="grid grid--rooms">
-            {pick('spaces').map((p) => <RoomCard key={p.id} product={p} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* RESOURCE CENTRE + PARKING */}
-      <section className="section section--alt">
-        <div className="container">
-          <SectionHead eyebrow="Beyond the bed" title={<>More for <em>students</em> and guests</>} />
-          <Feature data={RESOURCE_CENTRE}>
-            <div className="act-grid">
-              {RESOURCE_CENTRE.groups.map((g) => (
-                <div key={g.title} className="act"><span aria-hidden="true">{g.icon}</span><div><b>{g.title}</b><small>{g.text}</small></div></div>
-              ))}
-            </div>
-          </Feature>
-          <Feature data={PARKING} flip cta={<Link to="/rooms" className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>Book a room to use parking</Link>} />
-        </div>
-      </section>
+      <StaySections />
 
       {/* FACILITIES */}
       <section className="section">
